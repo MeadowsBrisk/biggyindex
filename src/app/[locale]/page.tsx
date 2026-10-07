@@ -14,7 +14,7 @@ import { IrelandOrderingSection } from "@/components/IrelandOrderingSection";
 import { PageTransition } from "@/components/PageTransition";
 import { SiteFooter } from "@/components/SiteFooter";
 import { loadHomeFeed, loadItems, loadSellers } from "@/lib/data";
-import { homeEvents, homeTabs, toHomeCard } from "@/lib/home/feed";
+import { homeChange, homeEvents, homeTabs, toHomeCard } from "@/lib/home/feed";
 import { buildLeafData } from "@/lib/home/leaf-data";
 import { HOME_FAQ_TABS, homeFaqKeys } from "@/lib/home-faq";
 import { getServerCurrency } from "@/lib/market/currency";
@@ -96,14 +96,17 @@ export default async function HomePage({
       (entry) => !isOffWall(entry) && !offWallSellers.has(entry.sellerId),
     );
   const tabs = homeTabs(feed, offWallSellers);
-  const tabLists = {
-    new: tabs.new.map(toHomeCard),
-    drops: tabs.drops.map(toHomeCard),
-    restock: tabs.restock.map(toHomeCard),
-  };
   const events = homeEvents(feed, offWallSellers);
   const feedBuiltAt = Date.parse(feed.builtAt);
   const timeReference = Number.isFinite(feedBuiltAt) ? feedBuiltAt : 0;
+  const tabLists = {
+    new: tabs.new.map(toHomeCard),
+    drops: tabs.drops.map(toHomeCard),
+    updated: tabs.updated.map((item) => ({
+      ...toHomeCard(item),
+      change: homeChange(item, timeReference),
+    })),
+  };
   const weekAgo = timeReference - 7 * 24 * 60 * 60 * 1000;
   const heroStats = {
     listings: feed.hero.totalItems,

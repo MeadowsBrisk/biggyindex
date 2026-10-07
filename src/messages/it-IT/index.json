@@ -441,12 +441,21 @@
       "tabs": {
         "new": "Nuovo",
         "drops": "Ribassi di prezzo",
-        "restock": "Di nuovo disponibile"
+        "updated": "Aggiornato"
       },
+      "dropWas": "Prima da {price}",
       "timeLabel": {
         "new": "Pubblicato",
         "drop": "Ribassato",
-        "restock": "Rifornito"
+        "updated": "Aggiornato"
+      },
+      "change": {
+        "relisted": "Tornato",
+        "price": "Prezzo cambiato",
+        "sizesAdded": "Nuovi formati",
+        "sizesRemoved": "Formati rimossi",
+        "photos": "Nuove foto",
+        "details": "Dettagli aggiornati"
       }
     },
     "time": {
@@ -462,7 +471,7 @@
       "kinds": {
         "new": "Nuovo",
         "drop": "Prezzo ↓",
-        "restock": "Rifornito"
+        "restock": "Tornato"
       },
       "seen": "visto",
       "view": "Vedi {name}"

@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 import { FilterPanelContent } from "@/components/FilterPanelContent";
 import {
   activeFiltersCountAtom,
-  filterPanelOpenAtom,
+  filterPanelShownAtom,
   gateCompleteAtom,
 } from "@/store/atoms";
 
@@ -60,7 +60,7 @@ function useMountSettled() {
 }
 
 export function FilterToggle() {
-  const setOpen = useSetAtom(filterPanelOpenAtom);
+  const setOpen = useSetAtom(filterPanelShownAtom);
   const filterCount = useAtomValue(activeFiltersCountAtom);
   const t = useTranslations("browse.filters");
 
@@ -88,7 +88,7 @@ export function FilterToggle() {
 }
 
 export function FilterPanel() {
-  const [open, setOpen] = useAtom(filterPanelOpenAtom);
+  const [open, setOpen] = useAtom(filterPanelShownAtom);
   const [isMobile, setIsMobile] = useState(false);
   const gateComplete = useAtomValue(gateCompleteAtom);
   const t = useTranslations("browse.filters");

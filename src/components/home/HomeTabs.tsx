@@ -3,7 +3,7 @@
 import {
   ChevronLeft,
   ChevronRight,
-  PackageCheck,
+  RefreshCw,
   Sparkles,
   TrendingDown,
 } from "lucide-react";
@@ -28,7 +28,7 @@ type HomeCarouselComponent = ComponentType<{
 export interface HomeTabLists {
   new: HomeCardItem[];
   drops: HomeCardItem[];
-  restock: HomeCardItem[];
+  updated: HomeCardItem[];
 }
 
 const TABS: {
@@ -38,7 +38,7 @@ const TABS: {
 }[] = [
   { key: "new", mode: "new", icon: Sparkles },
   { key: "drops", mode: "drop", icon: TrendingDown },
-  { key: "restock", mode: "restock", icon: PackageCheck },
+  { key: "updated", mode: "updated", icon: RefreshCw },
 ];
 
 const EAGER_CARDS = 4;
@@ -52,11 +52,11 @@ export function HomeTabs({
 }) {
   const t = useTranslations("home.feed");
   const { symbol, rate } = useDisplayCurrency(currency);
-  // "Back in stock" hides until the crawler stamps relists; an all-empty feed hides the section.
+  // "Updated" hides until the crawler writes it; an all-empty feed hides the section.
   const tabs = useMemo(
     () =>
-      TABS.filter((tab) => tab.key !== "restock" || lists.restock.length > 0),
-    [lists.restock.length],
+      TABS.filter((tab) => tab.key !== "updated" || lists.updated.length > 0),
+    [lists.updated.length],
   );
   const [active, setActive] = useState<keyof HomeTabLists>("new");
   const current = tabs.find((tab) => tab.key === active) ?? tabs[0];

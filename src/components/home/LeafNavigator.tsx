@@ -11,6 +11,7 @@ import type {
 } from "react";
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -26,11 +27,13 @@ import type {
   LeafListing,
 } from "@/lib/home/leaf-data";
 import {
+  angleDelta,
   BUD_R,
   buildLeaf,
+  hoverLeaflet,
   LEAF_BASE,
   LEAF_VB,
-  type LeafShape,
+  leafletAtAngle,
   NARROW_LABELS,
   WIDE_LABELS,
 } from "@/lib/home/leaf-geometry";
@@ -46,8 +49,18 @@ const DRAG_START_PX = 8;
 const MAX_LEAN_DEG = 8;
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const NARROW = "(max-width: 600px)";
+const TIP_GAP = 6;
 
 type Variant = "wide" | "narrow";
+
+interface BudTip {
+  scope: string | null;
+  f: LeafListing;
+  x: number;
+  y: number;
+  r: number;
+  box: { l: number; t: number; w: number; h: number };
+}
 
 interface DragState {
   id: number;
@@ -130,13 +143,6 @@ function LastScan({ scan }: { scan: HomeFeedScan }) {
   );
 }
 
-const angleDelta = (a: number, b: number) => {
-  let d = a - b;
-  if (d > Math.PI) d -= 2 * Math.PI;
-  if (d < -Math.PI) d += 2 * Math.PI;
-  return d;
-};
-
 const visibleSvg = (root: HTMLElement | null) =>
   [...(root?.querySelectorAll<SVGSVGElement>(".home-leaf-svg") ?? [])].find(
     (svg) => getComputedStyle(svg).display !== "none",
@@ -171,6 +177,9 @@ export function LeafNavigator({
     idx: 0,
   });
   const [dragging, setDragging] = useState(false);
+  const [tip, setTip] = useState<BudTip | null>(null);
+  const [tipOn, setTipOn] = useState(false);
+  const tipRef = useRef<HTMLDivElement>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
@@ -260,18 +269,17 @@ export function LeafNavigator({
       y: (e.clientY - r.top) * (LEAF_VB.h / r.height),
     };
   };
-  const leafAtAngle = (shape: LeafShape, p: { x: number; y: number }) => {
-    const a = Math.atan2(p.y - LEAF_BASE.y, p.x - LEAF_BASE.x);
-    let best: LeafShape["leaflets"][number] | null = null;
-    let bd = Number.POSITIVE_INFINITY;
-    for (const l of shape.leaflets) {
-      const d = Math.abs(angleDelta(a, l.ang));
-      if (d < bd) {
-        bd = d;
-        best = l;
-      }
-    }
-    return best;
+  const hoverKey = (e: PointerEvent<SVGSVGElement>) => {
+    const el = e.target as Element;
+    if (el.closest(".home-leaf-label"))
+      return el.closest<SVGGElement>("[data-c]")?.dataset.c ?? null;
+    const variant =
+      e.currentTarget.dataset.variant === "narrow" ? "narrow" : "wide";
+    return hoverLeaflet(
+      shapes[variant],
+      toView(e, e.currentTarget),
+      previewRef.current ?? pinnedRef.current,
+    );
   };
   const leanTo = (
     d: DragState | null,
@@ -316,6 +324,17 @@ export function LeafNavigator({
   };
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     const d = dragRef.current;
+    if (
+      e.pointerType === "mouse" &&
+      !d?.moved &&
+      !(e.target as Element).closest(".home-leaf-buds")
+    ) {
+      const key = hoverKey(e);
+      if (key !== previewRef.current) {
+        previewRef.current = key;
+        setPreview(key);
+      }
+    }
     if (!d || e.pointerId !== d.id) return;
     if (!d.moved) {
       const dx = e.clientX - d.x0;
@@ -332,7 +351,7 @@ export function LeafNavigator({
       setDragging(true);
     }
     const p = toView(e, d.svg);
-    d.key = leafAtAngle(shapes[d.variant], p)?.key ?? null;
+    d.key = leafletAtAngle(shapes[d.variant].leaflets, p)?.key ?? null;
     leanTo(d, d.key, p);
     if (d.key && d.key !== previewRef.current) setPreview(d.key);
   };
@@ -350,7 +369,10 @@ export function LeafNavigator({
       return;
     }
     if (d.target.closest(".home-leaf-buds")) return;
-    const key = d.target.closest<SVGGElement>("[data-c]")?.dataset.c ?? null;
+    const key =
+      d.type === "mouse"
+        ? hoverKey(e)
+        : (d.target.closest<SVGGElement>("[data-c]")?.dataset.c ?? null);
     if (key) {
       setPinned(pinnedRef.current === key ? null : key);
       if (d.type !== "mouse") setPreview(null);
@@ -365,15 +387,52 @@ export function LeafNavigator({
     setDragging(false);
     leanTo(null, null);
   };
-  const onPointerOver = (e: PointerEvent<SVGSVGElement>) => {
-    if (e.pointerType !== "mouse" || dragRef.current?.moved) return;
-    const el = e.target as Element;
-    if (el.closest(".home-leaf-buds")) return;
-    setPreview(el.closest<SVGGElement>("[data-c]")?.dataset.c ?? null);
-  };
   const onPointerLeave = (e: PointerEvent<SVGSVGElement>) => {
+    setTipOn(false);
     if (e.pointerType === "mouse" && !dragRef.current?.moved) setPreview(null);
   };
+  const showTip = (
+    e: PointerEvent<Element>,
+    f: LeafListing,
+    at: { x: string; y: string },
+  ) => {
+    const svg = e.currentTarget.closest("svg");
+    const root = rootRef.current;
+    if (e.pointerType !== "mouse" || !svg || !root) return;
+    const s = svg.getBoundingClientRect();
+    const o = root.getBoundingClientRect();
+    const k = s.width / LEAF_VB.w;
+    setTip({
+      scope: active,
+      f,
+      x: s.left - o.left + Number(at.x) * k,
+      y: s.top - o.top + Number(at.y) * k,
+      r: (BUD_R + 1) * k,
+      box: { l: s.left - o.left, t: s.top - o.top, w: s.width, h: s.height },
+    });
+    setTipOn(true);
+  };
+
+  useLayoutEffect(() => {
+    const el = tipRef.current;
+    if (!el || !tip) return;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const { x, y, r, box } = tip;
+    const clamp = (v: number, lo: number, hi: number) =>
+      Math.max(lo, Math.min(hi, v));
+    let left = x + r + TIP_GAP;
+    let top = y - h / 2;
+    if (left + w > box.l + box.w) left = x - r - TIP_GAP - w;
+    if (left < box.l) {
+      left = clamp(x - w / 2, box.l, box.l + box.w - w);
+      top = y - r - TIP_GAP - h < box.t ? y + r + TIP_GAP : y - r - TIP_GAP - h;
+    } else {
+      top = clamp(top, box.t, box.t + box.h - h);
+    }
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+  }, [tip]);
   const onBlur = (e: FocusEvent<SVGSVGElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null))
       setPreview(null);
@@ -468,7 +527,6 @@ export function LeafNavigator({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
-        onPointerOver={onPointerOver}
         onPointerLeave={onPointerLeave}
         onBlur={onBlur}
         onKeyDown={onKeyDown}
@@ -577,7 +635,11 @@ export function LeafNavigator({
                 className={`home-leaf-bud${k === index ? " is-on" : ""}`}
                 aria-label={budLabel(f)}
                 onClick={(e) => openItem(e, f.ref)}
-                onPointerEnter={() => setFeat({ scope: active, idx: k })}
+                onPointerEnter={(e) => {
+                  setFeat({ scope: active, idx: k });
+                  showTip(e, f, at);
+                }}
+                onPointerLeave={() => setTipOn(false)}
                 onFocus={() => setFeat({ scope: active, idx: k })}
                 style={{ "--k": k } as CSSProperties}
               >
@@ -625,6 +687,24 @@ export function LeafNavigator({
     <div ref={rootRef} className="home-leaf">
       {renderLeaf("wide")}
       {renderLeaf("narrow")}
+
+      {tip && (
+        <div
+          ref={tipRef}
+          className={`home-leaf-tip${tipOn && tip.scope === active ? " is-on" : ""}`}
+          aria-hidden="true"
+        >
+          <span className="home-leaf-tip-name">{tip.f.n}</span>
+          <span className="home-leaf-tip-meta">
+            {[
+              tip.f.u != null ? money(tip.f.u) : null,
+              tip.f.at ? ageLabel(tip.f.at) : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+        </div>
+      )}
 
       <p className="home-leaf-hint">
         {t("hint")}

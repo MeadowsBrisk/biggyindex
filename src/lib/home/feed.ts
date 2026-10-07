@@ -1,14 +1,25 @@
 import { isSentinelPrice } from "@/lib/browse/item-index";
 import { getItemGalleryImages, getSellerImageUrl } from "@/lib/images";
 import { isOffWall } from "@/lib/off-wall";
-import type {
-  HomeFeed,
-  HomeFeedEvent,
-  HomeFeedTabItem,
-  HomeFeedTabs,
-} from "@/lib/types";
+import type { HomeFeed, HomeFeedEvent, HomeFeedTabItem } from "@/lib/types";
 
-const EMPTY_TABS: HomeFeedTabs = { new: [], drops: [], restock: [] };
+export interface HomeTabsData {
+  new: HomeFeedTabItem[];
+  drops: HomeFeedTabItem[];
+  updated: HomeFeedTabItem[];
+}
+
+const EMPTY_TABS: HomeTabsData = { new: [], drops: [], updated: [] };
+const UPDATED_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+export type HomeChangeKind =
+  | "relisted"
+  | "price"
+  | "sizesAdded"
+  | "sizesRemoved"
+  | "photos"
+  | "details"
+  | "other";
 
 /** Pre-shaped card for the home strip (images resolved on the server). */
 export interface HomeCardItem {
@@ -26,8 +37,9 @@ export interface HomeCardItem {
   sellerId: number | null;
   sellerImageUrl: string | null;
   category: string | null;
-  /** Event timestamp (listed / dropped / restocked) */
+  /** Event timestamp (listed / dropped / updated) */
   at: string | null;
+  change?: HomeChangeKind;
   hotness: number | null;
   reviewStats: { avg?: number | null; cnt?: number | null } | null;
 }
@@ -57,11 +69,29 @@ export function toHomeCard(item: HomeFeedTabItem): HomeCardItem {
   };
 }
 
+/** What an updated card changed, by priority; lur reasons are comma-joined crawler strings. */
+export function homeChange(
+  item: Pick<HomeFeedTabItem, "lur" | "rl">,
+  referenceMs: number,
+): HomeChangeKind {
+  const rl = item.rl ? Date.parse(item.rl) : Number.NaN;
+  if (Number.isFinite(rl) && referenceMs - rl <= UPDATED_WINDOW_MS) {
+    return "relisted";
+  }
+  const lur = item.lur ?? "";
+  if (/price changed/i.test(lur)) return "price";
+  if (/\+\d+(?: \/ -\d+)? variants/.test(lur)) return "sizesAdded";
+  if (/-\d+ variants/.test(lur)) return "sizesRemoved";
+  if (/images changed/i.test(lur)) return "photos";
+  if (/description changed/i.test(lur)) return "details";
+  return "other";
+}
+
 /** Tab lists with off-wall sellers removed; missing blocks read as empty. */
 export function homeTabs(
   feed: HomeFeed,
   offWallSellers: ReadonlySet<string>,
-): HomeFeedTabs {
+): HomeTabsData {
   const clean = (list: HomeFeedTabItem[] | undefined | null) =>
     (list ?? []).filter(
       (item) =>
@@ -73,7 +103,7 @@ export function homeTabs(
   return {
     new: clean(tabs.new),
     drops: clean(tabs.drops),
-    restock: clean(tabs.restock),
+    updated: clean(tabs.updated),
   };
 }
 

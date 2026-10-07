@@ -42,6 +42,7 @@ export function computeSeedFlags(search: string): SeedFlags {
     "xsellers",
     "pmin",
     "pmax",
+    "ship",
     "ow",
     "sort",
     "dir",

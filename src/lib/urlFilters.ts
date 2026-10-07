@@ -25,8 +25,23 @@ export const browseUrlParsers = {
   xsellers: parseAsArrayOf(parseAsString, ","),
   pmin: parseAsInteger,
   pmax: parseAsInteger,
+  ship: parseAsString,
   ow: parseAsArrayOf(parseAsString, ","),
 };
+
+/** URL params that narrow the result set (sort and free-text search excluded). */
+export const BROWSE_FILTER_PARAMS = [
+  "cat",
+  "sub",
+  "sellers",
+  "xsellers",
+  "pmin",
+  "pmax",
+  "ship",
+  "ow",
+] as const;
+
+export const FREE_SHIPPING_PARAM = "free";
 
 export interface BrowseUrlState {
   sort?: string | null;
@@ -38,6 +53,7 @@ export interface BrowseUrlState {
   xsellers?: string[] | null;
   pmin?: number | null;
   pmax?: number | null;
+  ship?: string | null;
   ow?: string[] | null;
 }
 
@@ -50,6 +66,7 @@ export interface ParsedBrowseUrlFilters {
   sellers?: string[];
   excludedSellers?: string[];
   priceRange?: { min: number; max: number };
+  freeShippingOnly?: boolean;
   offWall?: OffWallKind[];
 }
 
@@ -117,6 +134,8 @@ export function readBrowseUrlState(
     };
   }
 
+  if (urlState.ship === FREE_SHIPPING_PARAM) parsed.freeShippingOnly = true;
+
   const offWall = toOffWallKinds(urlState.ow);
   if (offWall.length > 0) parsed.offWall = offWall;
 
@@ -138,6 +157,7 @@ export function parseBrowseUrlFilters(
     xsellers: parseCsvParam(params.get("xsellers")),
     pmin: parseIntegerParam(params.get("pmin")),
     pmax: parseIntegerParam(params.get("pmax")),
+    ship: params.get("ship"),
     ow: parseCsvParam(params.get("ow")),
   });
 }
@@ -166,6 +186,7 @@ export function buildBrowseUrlState({
   sellers,
   excludedSellers,
   priceRange,
+  freeShippingOnly,
   offWall,
 }: {
   sortKey: SortKey;
@@ -176,6 +197,7 @@ export function buildBrowseUrlState({
   sellers: string[];
   excludedSellers: string[];
   priceRange: { min: number; max: number };
+  freeShippingOnly: boolean;
   offWall: OffWallKind[];
 }): Required<BrowseUrlState> {
   const offWallKinds = toOffWallKinds(offWall);
@@ -192,6 +214,7 @@ export function buildBrowseUrlState({
         : null,
     pmin: priceRange.min > 0 ? priceRange.min : null,
     pmax: priceRange.max < Infinity ? priceRange.max : null,
+    ship: freeShippingOnly ? FREE_SHIPPING_PARAM : null,
     ow: offWallKinds.length > 0 ? offWallKinds : null,
   };
 }

@@ -441,12 +441,21 @@
       "tabs": {
         "new": "Neu",
         "drops": "Preissenkungen",
-        "restock": "Wieder verfügbar"
+        "updated": "Aktualisiert"
       },
+      "dropWas": "Vorher ab {price}",
       "timeLabel": {
         "new": "Gelistet",
         "drop": "Gesenkt",
-        "restock": "Wieder da"
+        "updated": "Aktualisiert"
+      },
+      "change": {
+        "relisted": "Wieder da",
+        "price": "Preis geändert",
+        "sizesAdded": "Neue Größen",
+        "sizesRemoved": "Größen entfernt",
+        "photos": "Neue Fotos",
+        "details": "Details aktualisiert"
       }
     },
     "time": {

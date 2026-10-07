@@ -508,6 +508,20 @@ export const sectionOpenAtom = atomWithStorage<Record<string, boolean>>(
   {},
 );
 
+// Arrivals with URL filters open the panel and their sections for this visit only; stored preferences stay untouched.
+export const filterPanelArrivalAtom = atom<boolean>(false);
+export const filterSectionsArrivalAtom = atom<string[]>([]);
+
+export const filterPanelShownAtom = atom(
+  (get) => get(filterPanelArrivalAtom) || get(filterPanelOpenAtom),
+  (get, set, next: SetStateAction<boolean>) => {
+    const value =
+      typeof next === "function" ? next(get(filterPanelShownAtom)) : next;
+    set(filterPanelArrivalAtom, false);
+    set(filterPanelOpenAtom, value);
+  },
+);
+
 /** Footer sentinel visibility — drives header/toolbar hide on scroll-to-bottom */
 export const footerVisibleAtom = atom<boolean>(false);
 

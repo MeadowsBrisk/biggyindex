@@ -6,6 +6,7 @@ import { DeferredSearchSync } from "@/components/DeferredSearchSync";
 import { UrlSync } from "@/components/UrlSync";
 import type { Item, Seller } from "@/lib/types";
 import {
+  BROWSE_FILTER_PARAMS,
   getInitialBrowseFilters,
   parseBrowseUrlFilters,
 } from "@/lib/urlFilters";
@@ -15,6 +16,9 @@ import {
   currencySymbolAtom,
   dataLoaderActiveAtom,
   deferredSearchQueryAtom,
+  filterPanelArrivalAtom,
+  filterSectionsArrivalAtom,
+  freeShippingOnlyAtom,
   isLoadingAtom,
   offWallAtom,
   priceRangeAtom,
@@ -30,6 +34,28 @@ import {
 
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+const DESKTOP_PANEL = "(min-width: 768px)";
+
+const SECTION_FOR_PARAM: Record<(typeof BROWSE_FILTER_PARAMS)[number], string> =
+  {
+    cat: "categories",
+    sub: "subcategories",
+    sellers: "sellers",
+    xsellers: "sellers",
+    pmin: "price",
+    pmax: "price",
+    ship: "shipping",
+    ow: "off-wall",
+  };
+
+function filterSectionsInUrl(search: string): string[] {
+  const params = new URLSearchParams(search);
+  const sections = BROWSE_FILTER_PARAMS.filter((key) => params.has(key)).map(
+    (key) => SECTION_FOR_PARAM[key],
+  );
+  return [...new Set(sections)];
+}
 
 /**
  * Module-level fetch cache: the browse dataset is fetched once per URL (the
@@ -90,6 +116,9 @@ export function DataLoader({
   const setSortDir = useSetAtom(sortDirAtom);
   const setPriceRange = useSetAtom(priceRangeAtom);
   const setOffWall = useSetAtom(offWallAtom);
+  const setFreeShippingOnly = useSetAtom(freeShippingOnlyAtom);
+  const setPanelArrival = useSetAtom(filterPanelArrivalAtom);
+  const setSectionsArrival = useSetAtom(filterSectionsArrivalAtom);
   const setCurrencySymbol = useSetAtom(currencySymbolAtom);
 
   // Kick the dataset fetch off during render (idempotent via module cache)
@@ -131,6 +160,13 @@ export function DataLoader({
     if (parsedUrlFilters.sortKey) setSortKey(parsedUrlFilters.sortKey);
     if (parsedUrlFilters.sortDir) setSortDir(parsedUrlFilters.sortDir);
     setPriceRange(parsedUrlFilters.priceRange ?? { min: 0, max: Infinity });
+    setFreeShippingOnly(parsedUrlFilters.freeShippingOnly === true);
+
+    const arrivalSections = filterSectionsInUrl(currentSearch);
+    const desktop =
+      typeof window !== "undefined" && window.matchMedia(DESKTOP_PANEL).matches;
+    setPanelArrival(desktop && arrivalSections.length > 0);
+    setSectionsArrival(desktop ? arrivalSections : []);
 
     // Set the route category, falling back to URL ?cat=, then "All".
     setCategory(initialFilters.category);
@@ -181,6 +217,9 @@ export function DataLoader({
     setSortKey,
     setSortDir,
     setPriceRange,
+    setFreeShippingOnly,
+    setPanelArrival,
+    setSectionsArrival,
     setOffWall,
     setCurrencySymbol,
   ]);

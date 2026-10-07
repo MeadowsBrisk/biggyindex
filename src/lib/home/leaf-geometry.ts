@@ -3,6 +3,16 @@ export const LEAF_BASE = { x: 260, y: 348 };
 export const BUD_R = 16;
 
 const OFF = 6;
+const HIT_PAD = 9;
+const HOVER_REACH_PAD = 24;
+const GAP_HOLD_RAD = 0.06;
+const STEM_TOP = 3;
+const STEM_END = 44;
+const STEM_W0 = 3.2;
+const STEM_W1 = 1.8;
+const NODE_R = 1.9;
+const PETIOLE_W0 = 0.9;
+const PETIOLE_W1 = 1.5;
 const BUD_GAP = 2 * BUD_R + 8;
 const FRAME_X = 8;
 const FRAME_Y = 6;
@@ -29,7 +39,7 @@ export const NARROW_LABELS: LabelMetrics = {
   below: (1.15 + 0.28) * 14.5,
 };
 
-type Pt = [number, number];
+export type Pt = [number, number];
 
 export interface Phenotype {
   width: number;
@@ -61,6 +71,10 @@ interface Placed extends LeafInput {
 export interface LeafletShape {
   key: string;
   ang: number;
+  reach: number;
+  outline: Pt[];
+  padded: Pt[];
+  budPts: Pt[];
   hit: string;
   shape: string;
   veins: string;
@@ -141,7 +155,7 @@ function geo(lf: Pick<Placed, "ang" | "L" | "bend">) {
 const f1 = (n: number) => n.toFixed(1);
 const fmt = (p: Pt) => `${f1(p[0])} ${f1(p[1])}`;
 
-function edge(lf: Placed, ph: Phenotype, pad = 0): string {
+function edgePts(lf: Placed, ph: Phenotype, pad = 0): Pt[] {
   const { pt } = geo(lf);
   const N = pad ? 24 : 76;
   const teeth = Math.max(7, Math.round(lf.L / ph.teeth));
@@ -156,7 +170,143 @@ function edge(lf: Placed, ph: Phenotype, pad = 0): string {
     a.push(pt(t, w));
     b.push(pt(t, -w));
   }
-  return `M${a.concat(b.reverse()).map(fmt).join("L")}Z`;
+  return a.concat(b.reverse());
+}
+
+const closedPath = (pts: Pt[]) => `M${pts.map(fmt).join("L")}Z`;
+
+const clockwise = (pts: Pt[]): Pt[] => {
+  let area = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i];
+    const [x1, y1] = pts[(i + 1) % pts.length];
+    area += x0 * y1 - x1 * y0;
+  }
+  return area < 0 ? [...pts].reverse() : pts;
+};
+
+function stemD(ph: Phenotype, placed: Placed[]): string {
+  const { x, y } = LEAF_BASE;
+  const p0: Pt = [x, y - STEM_TOP];
+  const c: Pt = [x + ph.stemBend * 0.4, y + 22];
+  const p1: Pt = [x + ph.stemBend * 0.2 - 2, y + STEM_END];
+  const N = 16;
+  const left: Pt[] = [];
+  const right: Pt[] = [];
+  let end: Pt = p1;
+  let dir: Pt = [0, 1];
+  for (let k = 0; k <= N; k++) {
+    const t = k / N;
+    const u = 1 - t;
+    const px = u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0];
+    const py = u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1];
+    const tx = 2 * u * (c[0] - p0[0]) + 2 * t * (p1[0] - c[0]);
+    const ty = 2 * u * (c[1] - p0[1]) + 2 * t * (p1[1] - c[1]);
+    const len = Math.hypot(tx, ty) || 1;
+    const w = (STEM_W0 + (STEM_W1 - STEM_W0) * t) / 2;
+    left.push([px - (ty / len) * w, py + (tx / len) * w]);
+    right.push([px + (ty / len) * w, py - (tx / len) * w]);
+    end = [px, py];
+    dir = [tx / len, ty / len];
+  }
+  const cap: Pt[] = [];
+  for (let k = 1; k < 6; k++) {
+    const a = Math.PI * (k / 6);
+    const w = STEM_W1 / 2;
+    cap.push([
+      end[0] - dir[1] * w * Math.cos(a) + dir[0] * w * Math.sin(a),
+      end[1] + dir[0] * w * Math.cos(a) + dir[1] * w * Math.sin(a),
+    ]);
+  }
+  const parts: Pt[][] = [left.concat(cap, right.reverse())];
+  for (const lf of placed) {
+    const { dx, dy } = geo(lf);
+    const r0 = PETIOLE_W0 / 2;
+    const r1 = PETIOLE_W1 / 2;
+    const b = OFF + 0.6;
+    parts.push([
+      [x - dy * r0, y + dx * r0],
+      [x + dx * b - dy * r1, y + dy * b + dx * r1],
+      [x + dx * b + dy * r1, y + dy * b - dx * r1],
+      [x + dy * r0, y - dx * r0],
+    ]);
+  }
+  const node = Array.from({ length: 12 }, (_, k): Pt => {
+    const a = (k / 12) * 2 * Math.PI;
+    return [x + NODE_R * Math.cos(a), y + NODE_R * Math.sin(a)];
+  });
+  parts.push(node);
+  return parts.map((pts) => closedPath(clockwise(pts))).join("");
+}
+
+const HIT_BUD_R = BUD_R + 2;
+
+function inPolygon(p: { x: number; y: number }, poly: Pt[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (
+      yi > p.y !== yj > p.y &&
+      p.x < ((xj - xi) * (p.y - yi)) / (yj - yi) + xi
+    )
+      inside = !inside;
+  }
+  return inside;
+}
+
+export function angleDelta(a: number, b: number): number {
+  let d = a - b;
+  if (d > Math.PI) d -= 2 * Math.PI;
+  if (d < -Math.PI) d += 2 * Math.PI;
+  return d;
+}
+
+export function leafletAtAngle(
+  leaflets: LeafletShape[],
+  p: { x: number; y: number },
+): LeafletShape | null {
+  const a = Math.atan2(p.y - LEAF_BASE.y, p.x - LEAF_BASE.x);
+  let best: LeafletShape | null = null;
+  let bd = Number.POSITIVE_INFINITY;
+  for (const l of leaflets) {
+    const d = Math.abs(angleDelta(a, l.ang));
+    if (d < bd) {
+      bd = d;
+      best = l;
+    }
+  }
+  return best;
+}
+
+// Hysteresis: the hot leaflet holds on its buds, its own outline and its padded margin; another wins only from inside its own outline.
+export function hoverLeaflet(
+  shape: LeafShape,
+  p: { x: number; y: number },
+  current: string | null,
+): string | null {
+  const cur = current
+    ? shape.leaflets.find((l) => l.key === current)
+    : undefined;
+  if (cur?.budPts.some((b) => Math.hypot(p.x - b[0], p.y - b[1]) <= HIT_BUD_R))
+    return cur.key;
+  const inside = shape.leaflets.filter((l) => inPolygon(p, l.outline));
+  if (cur && inside.includes(cur)) return cur.key;
+  if (inside.length) return leafletAtAngle(inside, p)?.key ?? null;
+  if (cur && inPolygon(p, cur.padded)) return cur.key;
+  const near = shape.leaflets.filter((l) => inPolygon(p, l.padded));
+  if (near.length) return leafletAtAngle(near, p)?.key ?? null;
+  const best = leafletAtAngle(shape.leaflets, p);
+  if (!best) return null;
+  const a = Math.atan2(p.y - LEAF_BASE.y, p.x - LEAF_BASE.x);
+  const r = Math.hypot(p.x - LEAF_BASE.x, p.y - LEAF_BASE.y);
+  const pick =
+    cur &&
+    Math.abs(angleDelta(a, cur.ang)) <=
+      Math.abs(angleDelta(a, best.ang)) + GAP_HOLD_RAD
+      ? cur
+      : best;
+  return r <= pick.reach + HOVER_REACH_PAD ? pick.key : null;
 }
 
 function ribD(lf: Placed): string {
@@ -356,25 +506,31 @@ export function buildLeaf(
   const seed = hashSeed(seedKey);
   const ph = phenotype(seed);
   const placed = list.length ? layout(list, seed, ph, m) : [];
-  const { x, y } = LEAF_BASE;
   const labels = separateLabels(placed.map((lf) => labelBox(lf, m)));
   return {
-    stem: `M${x} ${y + 4} Q ${f1(x + ph.stemBend * 0.4)} ${y + 22} ${f1(x + ph.stemBend * 0.2 - 2)} ${y + 44}`,
+    stem: stemD(ph, placed),
     leaflets: placed.map((lf, i) => {
       const { dx, dy, pt } = geo(lf);
       const tip = pt(1, 0);
       const lb = labels[i];
+      const outline = edgePts(lf, ph);
+      const padded = edgePts(lf, ph, HIT_PAD);
+      const budPts = budSlots(lf, ph);
       return {
         key: lf.key,
         ang: lf.ang,
-        hit: edge(lf, ph, 9),
-        shape: edge(lf, ph),
+        reach: OFF + lf.L,
+        outline,
+        padded,
+        budPts,
+        hit: closedPath(padded),
+        shape: closedPath(outline),
         veins: veinsD(lf, ph),
         rib: ribD(lf),
         tip: { x: f1(tip[0]), y: f1(tip[1]) },
         pop: { x: f1(tip[0] + dx * 4), y: f1(tip[1] + dy * 4 - 10) },
         label: { x: f1(lb.gx), y: f1(lb.base), anchor: lb.anchor },
-        buds: budSlots(lf, ph).map((b) => ({ x: f1(b[0]), y: f1(b[1]) })),
+        buds: budPts.map((b) => ({ x: f1(b[0]), y: f1(b[1]) })),
       };
     }),
   };

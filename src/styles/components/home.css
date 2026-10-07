@@ -385,6 +385,7 @@ button:not(:disabled):focus-visible .home-arrow,
   min-width: 0;
 }
 .home-leaf {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -422,10 +423,7 @@ button:not(:disabled):focus-visible .home-arrow,
   stop-opacity: 0;
 }
 .home-leaf-stem {
-  fill: none;
-  stroke: color-mix(in srgb, var(--foreground) 30%, transparent);
-  stroke-width: 2.4;
-  stroke-linecap: round;
+  fill: color-mix(in srgb, var(--foreground) 30%, transparent);
 }
 .home-leaf-lf,
 .home-leaf-buds,
@@ -584,6 +582,41 @@ button:not(:disabled):focus-visible .home-arrow,
 .home-leaf-bud:focus-visible .home-leaf-bud-ring2 {
   stroke-width: 2.4;
   opacity: 1;
+}
+.home-leaf-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--home-shadow-card);
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.home-leaf-tip.is-on {
+  opacity: 1;
+}
+.home-leaf-tip-name {
+  max-width: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.home-leaf-tip-meta {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
 }
 .home-leaf-hint {
   margin: 0;
@@ -947,20 +980,11 @@ button:not(:disabled):focus-visible .home-arrow,
 }
 
 /* ── Strip card price states ──────────────────────────────── */
-.home-card-drop {
+.home-card-tagged {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
   color: var(--foreground);
-}
-.home-card-was {
-  font-size: 0.8em;
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-.home-card-to {
-  font-size: 0.75em;
-  color: var(--muted-foreground);
 }
 .home-card-pct {
   align-self: center;
@@ -1369,6 +1393,7 @@ button:not(:disabled):focus-visible .home-arrow,
   }
   .home-leaf-lf,
   .home-leaf-buds,
+  .home-leaf-tip,
   .home-leaf-shape,
   .home-leaf-name,
   .home-leaf-card,

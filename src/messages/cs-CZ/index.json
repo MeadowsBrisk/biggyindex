@@ -441,12 +441,21 @@
       "tabs": {
         "new": "Nové",
         "drops": "Zlevněno",
-        "restock": "Znovu skladem"
+        "updated": "Aktualizované"
       },
+      "dropWas": "Dříve od {price}",
       "timeLabel": {
         "new": "Zveřejněno",
         "drop": "Zlevněno",
-        "restock": "Znovu naskladněno"
+        "updated": "Aktualizováno"
+      },
+      "change": {
+        "relisted": "Zpět",
+        "price": "Změna ceny",
+        "sizesAdded": "Nové velikosti",
+        "sizesRemoved": "Velikosti odebrány",
+        "photos": "Nové fotky",
+        "details": "Upravené detaily"
       }
     },
     "time": {
@@ -462,7 +471,7 @@
       "kinds": {
         "new": "Nové",
         "drop": "Cena ↓",
-        "restock": "Znovu naskladněno"
+        "restock": "Zpět"
       },
       "seen": "zaznamenáno",
       "view": "Zobrazit {name}"

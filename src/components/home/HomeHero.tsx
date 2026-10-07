@@ -59,10 +59,10 @@ export async function HomeHero({
   const underUsd = Math.round(underLocal / currency.rate);
   const tryChips = [
     { key: "gelato", href: "/browse?cat=Flower&sub=Gelato" },
-    { key: "hash", category: "Hash", href: "/category/hash" },
-    { key: "vapes", category: "Vapes", href: "/category/vapes" },
-    { key: "edibles", category: "Edibles", href: "/category/edibles" },
-    { key: "freeShipping", href: "/browse?q=free%20shipping" },
+    { key: "hash", category: "Hash", href: "/browse?cat=Hash" },
+    { key: "vapes", category: "Vapes", href: "/browse?cat=Vapes" },
+    { key: "edibles", category: "Edibles", href: "/browse?cat=Edibles" },
+    { key: "freeShipping", href: "/browse?ship=free" },
     { key: "under", href: `/browse?pmax=${underUsd}` },
   ] as const;
 

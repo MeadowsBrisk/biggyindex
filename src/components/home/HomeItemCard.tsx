@@ -14,7 +14,7 @@ import { expandedRefNumAtom, sellerModalIdAtom } from "@/store/atoms";
 
 const ImageZoomPreview = lazy(() => import("@/components/ImageZoomPreview"));
 
-export type HomeCardMode = "new" | "drop" | "restock";
+export type HomeCardMode = "new" | "drop" | "updated";
 
 const STAR_POSITIONS = [0, 1, 2, 3, 4] as const;
 
@@ -140,6 +140,14 @@ export function HomeItemCard({
     }
   };
   const loading = eager ? "eager" : "lazy";
+  const tag =
+    mode === "drop" && dropPct != null
+      ? `−${dropPct}%`
+      : mode === "updated" && item.change
+        ? item.change === "other"
+          ? t("tabs.updated")
+          : t(`change.${item.change}`)
+        : null;
 
   return (
     <div className="item-card group h-full">
@@ -274,36 +282,18 @@ export function HomeItemCard({
                   <span className="seller-card__badge seller-card__badge--soldout">
                     {t("soldOut")}
                   </span>
-                ) : mode === "drop" ? (
-                  <span className="card-price-main text-base! home-card-drop">
-                    {dropped && (
-                      <>
-                        <s className="home-card-was">
-                          {formatPrice(
-                            item.was,
-                            null,
-                            currencySymbol,
-                            exchangeRate,
-                            t("priceUnavailable"),
-                          )}
-                        </s>
-                        <span className="home-card-to" aria-hidden="true">
-                          →
-                        </span>
-                      </>
-                    )}
+                ) : tag ? (
+                  <span className="card-price-main text-base! home-card-tagged">
                     {formatPrice(
                       item.priceMin,
-                      null,
+                      item.priceMax,
                       currencySymbol,
                       exchangeRate,
                       t("priceUnavailable"),
                     )}
-                    {dropPct != null && (
-                      <span className="seller-card__badge home-card-pct">
-                        −{dropPct}%
-                      </span>
-                    )}
+                    <span className="seller-card__badge home-card-pct">
+                      {tag}
+                    </span>
                   </span>
                 ) : (
                   <span className="card-price-main text-base!">
@@ -319,16 +309,39 @@ export function HomeItemCard({
               </div>
             </div>
 
-            <div className="flex items-center justify-between mt-1">
-              <span className="text-[11px] text-muted-foreground">
-                {item.at && (
-                  <>
-                    {t(`timeLabel.${mode}`)} <RelativeTime iso={item.at} />
-                  </>
-                )}
-              </span>
+            <div className="flex items-center justify-between gap-2 mt-1">
+              {dropped && item.was != null ? (
+                <span className="flex h-[1.5em] min-w-0 flex-1 flex-wrap overflow-hidden whitespace-nowrap text-[11px] leading-[1.5] text-muted-foreground">
+                  <span className="shrink-0">
+                    {t("dropWas", {
+                      price: formatPrice(
+                        item.was,
+                        null,
+                        currencySymbol,
+                        exchangeRate,
+                        t("priceUnavailable"),
+                      ),
+                    })}
+                  </span>
+                  {/* Wraps out of the one-line box whole, so a tight row drops the age instead of cutting it. */}
+                  {item.at && (
+                    <span className="shrink-0">
+                      {"\u00A0·\u00A0"}
+                      <RelativeTime iso={item.at} />
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span className="text-[11px] text-muted-foreground">
+                  {item.at && (
+                    <>
+                      {t(`timeLabel.${mode}`)} <RelativeTime iso={item.at} />
+                    </>
+                  )}
+                </span>
+              )}
               {reviewAvg != null && reviewCount != null && (
-                <span className="flex items-center gap-1">
+                <span className="flex shrink-0 items-center gap-1">
                   <StarRating avg={reviewAvg} />
                   <span className="text-[10px] text-muted-foreground">
                     ({reviewCount})

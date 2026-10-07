@@ -3,7 +3,7 @@
 import { useAtom } from "jotai";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { sectionOpenAtom } from "@/store/atoms";
+import { filterSectionsArrivalAtom, sectionOpenAtom } from "@/store/atoms";
 
 export function Section({
   title,
@@ -21,9 +21,12 @@ export function Section({
   trailing?: ReactNode;
 }) {
   const [sections, setSections] = useAtom(sectionOpenAtom);
-  const open = sections[storageKey] ?? defaultOpen;
+  const [arrival, setArrival] = useAtom(filterSectionsArrivalAtom);
+  const forced = arrival.includes(storageKey);
+  const open = forced || (sections[storageKey] ?? defaultOpen);
 
   const toggle = () => {
+    if (forced) setArrival((prev) => prev.filter((key) => key !== storageKey));
     setSections((prev) => ({ ...prev, [storageKey]: !open }));
   };
 

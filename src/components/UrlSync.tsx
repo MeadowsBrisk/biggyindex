@@ -6,7 +6,7 @@
  * URL params:
  *   sort=hottest  dir=asc  q=flower  cat=Flower  sub=Kush
  *   Default sort is hottest desc; explicit sort params override it.
- *   sellers=4772053  xsellers=4772053  pmin=20  pmax=200  ow=u,f
+ *   sellers=4772053  xsellers=4772053  pmin=20  pmax=200  ship=free  ow=u,f
  */
 
 import { useAtom, useAtomValue } from "jotai";
@@ -21,6 +21,7 @@ import {
   categoryAtom,
   deferredSearchQueryAtom,
   expandedRefNumAtom,
+  freeShippingOnlyAtom,
   isLoadingAtom,
   offWallAtom,
   priceRangeAtom,
@@ -50,6 +51,7 @@ export function UrlSync() {
   const [sellerSelection, setSellerSelection] = useAtom(sellerSelectionAtom);
   const [priceRange, setPriceRange] = useAtom(priceRangeAtom);
   const [offWall, setOffWall] = useAtom(offWallAtom);
+  const [freeShippingOnly, setFreeShippingOnly] = useAtom(freeShippingOnlyAtom);
   const expandedRefNum = useAtomValue(expandedRefNumAtom);
 
   const hydratedRef = useRef(false);
@@ -84,6 +86,7 @@ export function UrlSync() {
       });
     }
     if (parsed.priceRange) setPriceRange(parsed.priceRange);
+    if (parsed.freeShippingOnly) setFreeShippingOnly(true);
     if (parsed.offWall) setOffWall(parsed.offWall);
 
     hydratedRef.current = true;
@@ -103,6 +106,7 @@ export function UrlSync() {
     setSubcategory,
     setSellerSelection,
     setPriceRange,
+    setFreeShippingOnly,
     setOffWall,
     setUrlSyncDone,
   ]);
@@ -123,6 +127,7 @@ export function UrlSync() {
         sellers: sellerSelection.selected,
         excludedSellers: sellerSelection.excluded,
         priceRange,
+        freeShippingOnly,
         offWall,
       }),
     );
@@ -134,6 +139,7 @@ export function UrlSync() {
     subcategory,
     sellerSelection,
     priceRange,
+    freeShippingOnly,
     offWall,
     expandedRefNum,
     setUrlState,

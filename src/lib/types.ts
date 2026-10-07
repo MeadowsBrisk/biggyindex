@@ -421,13 +421,15 @@ export interface HomeFeedEvent {
 export interface HomeFeedTabItem extends HomeFeedItemCard {
   at?: string | null;
   was?: number | null;
+  /** Crawler change reasons, e.g. "Description changed, -1 variants" (updated tab) */
+  lur?: string | null;
+  rl?: string | null;
 }
 
 export interface HomeFeedTabs {
   new: HomeFeedTabItem[];
   drops: HomeFeedTabItem[];
-  /** Empty until the crawler stamps relists; the tab hides when empty */
-  restock: HomeFeedTabItem[];
+  updated?: HomeFeedTabItem[];
 }
 
 /** The complete home-feed.json blob */
