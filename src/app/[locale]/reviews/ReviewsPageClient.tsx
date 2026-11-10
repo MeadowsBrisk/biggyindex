@@ -253,6 +253,8 @@ function ReviewRow({ review, now }: { review: ReviewCardData; now: number }) {
                 <img
                   src={sellerAvatar}
                   alt={review.sellerName}
+                  loading="lazy"
+                  decoding="async"
                   className="w-8 h-8 rounded-full object-cover border border-border"
                 />
               ) : (

@@ -18,6 +18,16 @@ export async function GET(
 ) {
   const { id } = await params;
 
+  if (!/^\d+$/.test(id)) {
+    return NextResponse.json(
+      { error: "not_found" },
+      {
+        status: 404,
+        headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" },
+      },
+    );
+  }
+
   let detail: unknown;
   try {
     detail = await readR2JSON(R2Keys.sellerDetail(id));

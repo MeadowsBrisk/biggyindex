@@ -14,7 +14,13 @@ import { IrelandOrderingSection } from "@/components/IrelandOrderingSection";
 import { PageTransition } from "@/components/PageTransition";
 import { SiteFooter } from "@/components/SiteFooter";
 import { loadHomeFeed, loadItems, loadSellers } from "@/lib/data";
-import { homeChange, homeEvents, homeTabs, toHomeCard } from "@/lib/home/feed";
+import {
+  homeChange,
+  homeEvents,
+  homeReviews,
+  homeTabs,
+  toHomeCard,
+} from "@/lib/home/feed";
 import { buildLeafData } from "@/lib/home/leaf-data";
 import { HOME_FAQ_TABS, homeFaqKeys } from "@/lib/home-faq";
 import { getServerCurrency } from "@/lib/market/currency";
@@ -240,7 +246,7 @@ export default async function HomePage({
       />
 
       <CommunityReviews
-        reviews={feed.reviews.list}
+        reviews={homeReviews(feed.reviews.list)}
         reviewStats={feed.reviews.stats}
         now={timeReference}
       />

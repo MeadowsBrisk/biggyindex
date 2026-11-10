@@ -231,11 +231,12 @@ export const R2Keys = {
   runHeartbeat: "shared/run-heartbeat/index-all-markets-background.json",
 
   /** Individual seller detail */
-  sellerDetail: (id: string | number) => `shared/sellers/${id}.json`,
+  sellerDetail: (id: string | number) =>
+    `shared/sellers/${encodeURIComponent(String(id))}.json`,
 
   /** Per-item shipping options */
   shippingDetail: (market: string, refNum: string) =>
-    `markets/${market}/market-shipping/${refNum}.json`,
+    `markets/${market}/market-shipping/${encodeURIComponent(refNum)}.json`,
 
   /** Per-item merged detail (item-detail/{refNum}.json) */
   mergedDetail: (market: string, refNum: string) =>

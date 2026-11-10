@@ -133,3 +133,19 @@ export function homeEvents(
   }
   return out;
 }
+
+export const HOME_PHOTO_REVIEWS = 12;
+export const HOME_TEXT_REVIEWS = 24;
+
+export function homeReviews<T extends { images?: string[]; text?: string }>(
+  list: T[],
+): T[] {
+  let photo = 0;
+  let text = 0;
+  return list.filter((review) => {
+    if (review.images && review.images.length > 0) {
+      return photo++ < HOME_PHOTO_REVIEWS;
+    }
+    return Boolean(review.text) && text++ < HOME_TEXT_REVIEWS;
+  });
+}

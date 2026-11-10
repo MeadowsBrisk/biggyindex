@@ -714,8 +714,8 @@ export function CommunityReviews({
       }
     }
     return {
-      photoReviews: photo.slice(0, 12),
-      textReviews: text.slice(0, 24),
+      photoReviews: photo,
+      textReviews: text,
     };
   }, [reviews]);
   const header = useRevealOnScroll<HTMLDivElement>();

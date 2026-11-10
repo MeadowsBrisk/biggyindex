@@ -1,6 +1,26 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { ALL_MARKETS, isHostBasedEnv } from "@/lib/market/market";
 import { writeR2JSON } from "@/lib/r2-server";
 import type { OutboundEvent } from "@/lib/tracking/outbound";
+
+const MAX_BODY_CHARS = 2048;
+const LB_URL_RE = /^https?:\/\/(www\.)?littlebiggy\.(org|net)\//;
+
+function field(value: unknown, max: number): string | undefined {
+  if (typeof value !== "string" && typeof value !== "number") return undefined;
+  const text = String(value).trim();
+  return text ? text.slice(0, max) : undefined;
+}
+
+function isForeignOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname;
+    return !(host === "localhost" || isHostBasedEnv(host));
+  } catch {
+    return true;
+  }
+}
 
 /**
  * POST /api/nav/resolve
@@ -16,24 +36,36 @@ import type { OutboundEvent } from "@/lib/tracking/outbound";
  * Key format: outbound/pending/{YYYY-MM-DD}/{uid}.json
  */
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
+  if (isForeignOrigin(request.headers.get("origin"))) {
+    return new NextResponse(null, { status: 204 });
+  }
 
-    // Validate minimum required fields
-    const { id, url } = body;
-    if (!id || !url) {
+  try {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_CHARS) {
+      return new NextResponse(null, { status: 204 });
+    }
+    const body = JSON.parse(raw) as Record<string, unknown>;
+
+    const id = field(body.id, 64);
+    const url = field(body.url, 300);
+    if (!id || !url || !LB_URL_RE.test(url)) {
       return new NextResponse(null, { status: 204 });
     }
 
+    const mkt = field(body.mkt, 2)?.toUpperCase() ?? "";
+    const ts = Number(body.ts);
+    const now = Date.now();
+
     const event: OutboundEvent = {
-      id: String(id),
-      url: String(url),
-      n: body.n || undefined,
-      sid: body.sid ? String(body.sid) : undefined,
-      sn: body.sn || undefined,
-      c: body.c || undefined,
-      mkt: body.mkt || "GB",
-      ts: body.ts || Date.now(),
+      id,
+      url,
+      n: field(body.n, 200),
+      sid: field(body.sid, 20),
+      sn: field(body.sn, 80),
+      c: field(body.c, 40),
+      mkt: (ALL_MARKETS as string[]).includes(mkt) ? mkt : "GB",
+      ts: Number.isFinite(ts) && Math.abs(now - ts) < 86_400_000 ? ts : now,
     };
 
     // Unique key per event — no read needed, no race possible

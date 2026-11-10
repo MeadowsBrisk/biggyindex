@@ -55,8 +55,8 @@ const SELLER_ITEM_LIMIT = 24;
 
 function parseSellerId(raw: string | undefined): string | null {
   if (!raw) return null;
-  const decoded = decodeURIComponent(raw).trim();
-  return /^\d+$/.test(decoded) ? decoded : null;
+  const trimmed = raw.trim();
+  return /^\d+$/.test(trimmed) ? trimmed : null;
 }
 
 function sameSellerId(value: unknown, sellerId: string): boolean {

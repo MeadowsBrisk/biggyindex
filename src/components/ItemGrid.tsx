@@ -328,7 +328,9 @@ export function ItemGrid({ seedItems }: { seedItems?: SeedItem[] }) {
   // effect marks the dep "used" for biome's exhaustive-deps rule.
   useEffect(() => {
     void items.length;
-    setClientNow(Date.now());
+    setClientNow((prev) =>
+      prev != null && Date.now() - prev < 30_000 ? prev : Date.now(),
+    );
   }, [items]);
 
   useEffect(() => {

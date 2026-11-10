@@ -87,6 +87,17 @@ const PENDING_RE = /^outbound\/pending\/(\d{4}-\d{2}-\d{2})\/.+\.json$/;
 export async function GET(request: Request) {
   await connection();
 
+  const expectedSecret = process.env.REVALIDATION_SECRET;
+  if (
+    !expectedSecret ||
+    request.headers.get("x-revalidation-secret") !== expectedSecret
+  ) {
+    return NextResponse.json(
+      { error: "unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   try {
     const url = new URL(request.url);
     const forceRebuild = url.searchParams.get("rebuild") === "1";
@@ -100,7 +111,7 @@ export async function GET(request: Request) {
       const age = Date.now() - new Date(existing.builtAt).getTime();
       if (age < ONE_HOUR_MS) {
         return NextResponse.json(existing, {
-          headers: { "Cache-Control": "public, max-age=300" },
+          headers: { "Cache-Control": "private, no-store" },
         });
       }
     }
@@ -116,7 +127,7 @@ export async function GET(request: Request) {
     await cleanupKeys(result.keysToDelete);
 
     return NextResponse.json(result.summary, {
-      headers: { "Cache-Control": "public, max-age=300" },
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);

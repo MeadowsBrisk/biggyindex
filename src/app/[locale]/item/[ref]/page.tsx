@@ -42,6 +42,7 @@ import {
   type ArchivedDetailBlob,
   loadArchivedDetail,
   loadArchiveManifest,
+  loadItemByRef,
   loadItems,
   loadMergedDetail,
 } from "@/lib/data";
@@ -366,7 +367,8 @@ interface ItemDetailResult {
  *
  * The manifest is read once and handed to loadArchivedDetail so it isn't gated
  * on a second identical fetch; loadItems(mkt) is only touched for refs the
- * manifest contains, so the common live path stays a single blob read.
+ * manifest contains or that have no market blob, so the common live path stays
+ * a single blob read.
  *
  * This wrapper exists so generateMetadata performs ZERO uncached IO — a single
  * raw fetch there marks the whole response dynamic under cacheComponents and
@@ -385,21 +387,28 @@ async function loadItemDetail(
   cacheTag("items");
 
   const manifest = await loadArchiveManifest(mkt);
-  if (manifest[ref]) {
-    // Confirm the ref isn't currently live (relist self-heal can lag the
-    // manifest sweep) before trusting the archive snapshot over an orphan
-    // live blob.
-    const liveItems = await loadItems(mkt);
-    const stillLive = liveItems.some(
+  let listed: boolean | undefined;
+  const isListed = async () => {
+    listed ??= (await loadItems(mkt)).some(
       (candidate) => String(candidate.refNum ?? candidate.id) === ref,
     );
-    if (!stillLive) {
-      const archived = await loadArchivedDetail(ref, mkt, manifest);
-      return { live: null, archived };
-    }
+    return listed;
+  };
+
+  // Confirm the ref isn't currently live (relist self-heal can lag the
+  // manifest sweep) before trusting the archive snapshot over an orphan
+  // live blob.
+  if (manifest[ref] && !(await isListed())) {
+    const archived = await loadArchivedDetail(ref, mkt, manifest);
+    return { live: null, archived };
   }
 
-  const live = await loadMergedDetail(ref, mkt);
+  // The shared blob is market-agnostic: use it only for refs this market lists.
+  const live =
+    (await loadMergedDetail(ref, mkt)) ??
+    ((await isListed())
+      ? ((await loadItemByRef(ref, mkt)) as MergedDetailBlob | null)
+      : null);
   const archived = live ? null : await loadArchivedDetail(ref, mkt, manifest);
   return { live, archived };
 }
@@ -434,7 +443,7 @@ export async function generateMetadata({
     archived != null && !ENGLISH_MARKETS.includes(market) && !item.nEn;
   const image = getItemGalleryImages(item, "full", { forceStatic: true })[0];
   const presence = await itemMarketPresence();
-  // The page can render from the shared detail blob for an item already
+  // The page can render from a leftover market blob for an item already
   // delisted in this market — the cluster must still self-reference the
   // canonical's own market or Google treats it as invalid.
   //

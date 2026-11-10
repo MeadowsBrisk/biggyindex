@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import { CATEGORY_SLUGS } from "@/lib/categories";
 import { loadArchiveManifest } from "@/lib/data";
-import { ALL_MARKETS, type MarketCode } from "@/lib/market/market";
+import {
+  ALL_MARKETS,
+  ENGLISH_MARKETS,
+  type MarketCode,
+} from "@/lib/market/market";
 import { R2Keys, readR2JSON } from "@/lib/r2";
 import { alternateLanguagesForPath, marketBaseUrl } from "@/lib/seo/metadata";
 import type { Item, Seller } from "@/lib/types";
@@ -30,12 +34,22 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+// Translated markets noindex most archive pages, so only English ones list them.
+function listsArchive(market: MarketCode): boolean {
+  return ENGLISH_MARKETS.includes(market);
+}
+
 export function sitemapIndexXml(market: MarketCode): string {
   const baseUrl = marketBaseUrl(market);
-  const entries = SITEMAP_IDS.map(
-    (id) =>
-      `  <sitemap><loc>${escapeXml(baseUrl)}/sitemap/${id}.xml</loc></sitemap>`,
-  ).join("\n");
+  const ids = SITEMAP_IDS.filter(
+    (id) => id !== "archive" || listsArchive(market),
+  );
+  const entries = ids
+    .map(
+      (id) =>
+        `  <sitemap><loc>${escapeXml(baseUrl)}/sitemap/${id}.xml</loc></sitemap>`,
+    )
+    .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
@@ -83,7 +97,7 @@ export async function getSitemapEntries(
     case "sellers":
       return sellersSitemap(market, baseUrl);
     case "archive":
-      return archiveSitemap(market, baseUrl);
+      return listsArchive(market) ? archiveSitemap(market, baseUrl) : [];
   }
 }
 

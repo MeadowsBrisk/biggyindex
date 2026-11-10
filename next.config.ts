@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
@@ -29,8 +30,11 @@ const nextConfig: NextConfig = {
   // metadata, React aborts the boundary, and pages get cached WITHOUT any
   // <title>/canonical/og:* for every non-JS consumer (the CDN cache does not
   // vary on user-agent). Upstream: vercel/next.js#93401, #95406.
-  // If social previews ever need blocking metadata, give scrapers their own
-  // cache entry (UA-detect in proxy.ts → marker param + Netlify-Vary).
+  // Default bot list plus the token proxy.ts adds to item and seller documents.
+  htmlLimitedBots: new RegExp(
+    `${HTML_LIMITED_BOT_UA_RE.source}|bi-head-metadata`,
+    "i",
+  ),
   cacheComponents: true,
   // `partialPrefetching` is deliberately OFF: with a `[locale]` root param
   // the layout must await `params`, which excludes every route from instant

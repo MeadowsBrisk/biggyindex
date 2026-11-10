@@ -2,6 +2,7 @@
 
 import { cacheLife, cacheTag } from "next/cache";
 import { IMAGE_VARIANT_VERSION } from "./imageVariants";
+import { ENGLISH_MARKETS } from "./market/market";
 import { R2Keys, readR2JSON } from "./r2";
 import {
   EMPTY_REVIEW_STAMPS,
@@ -97,7 +98,9 @@ function truncateDesc(text: string, max = 260): string {
  *   the "Show in English" toggle can swap originals without re-fetching.
  */
 function stripBrowseFields(items: Item[], market: string): Item[] {
-  const isEnglishMarket = market === "gb" || market === "ie";
+  const isEnglishMarket = (ENGLISH_MARKETS as string[]).includes(
+    market.toUpperCase(),
+  );
   for (const item of items) {
     if (item.d) item.d = truncateDesc(item.d);
     if (isEnglishMarket) {
@@ -333,8 +336,8 @@ export async function loadItemByRef(
 }
 
 /**
- * Load the full merged detail blob for an item (reviews, price history, shipping options).
- * Falls back to basic item detail if merged blob doesn't exist.
+ * Load a market's merged detail blob for an item (reviews, price history,
+ * shipping options). Null when the market has no blob for the ref.
  */
 export async function loadMergedDetail(
   ref: string,
@@ -343,16 +346,10 @@ export async function loadMergedDetail(
   const merged = await readR2JSON<MergedDetailBlob>(
     R2Keys.mergedDetail(market, ref),
   );
-  if (merged) {
-    if (merged.sl && merged.sl.includes("littlebiggy.net")) {
-      merged.sl = merged.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
-    }
-    return merged;
+  if (merged?.sl?.includes("littlebiggy.net")) {
+    merged.sl = merged.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
   }
-
-  // Fall back to basic item + shipping merge
-  const item = await loadItemByRef(ref, market);
-  return item as MergedDetailBlob | null;
+  return merged;
 }
 
 // ─── Little Biggy live status (public uptime blob) ──────────────

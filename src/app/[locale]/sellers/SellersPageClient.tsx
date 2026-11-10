@@ -12,7 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
 import { getSellerImageUrl } from "@/lib/images";
@@ -328,6 +328,7 @@ export function SellersPageClient({
   generatedAt,
 }: Props) {
   const t = useTranslations("seller.page");
+  const locale = useLocale();
   const openSeller = useSetAtom(sellerModalIdAtom);
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("reviews");
@@ -691,7 +692,7 @@ export function SellersPageClient({
                         className="text-sm text-foreground font-medium tabular-nums text-right"
                         title={t("table.totalTitle")}
                       >
-                        {(seller.numberOfReviews ?? 0).toLocaleString()}
+                        {(seller.numberOfReviews ?? 0).toLocaleString(locale)}
                       </span>
 
                       {/* Seen — reviews actually seen by our indexer */}
@@ -699,7 +700,7 @@ export function SellersPageClient({
                         className="text-sm text-muted tabular-nums text-right"
                         title={t("table.seenTitle")}
                       >
-                        {reviewsShown.toLocaleString()}
+                        {reviewsShown.toLocaleString(locale)}
                       </span>
 
                       <span

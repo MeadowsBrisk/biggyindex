@@ -18,7 +18,7 @@
  * redirects().
  */
 
-import { type NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
@@ -124,8 +124,27 @@ function legacyRedirect(request: NextRequest): NextResponse | null {
   return null;
 }
 
+// Same token as htmlLimitedBots in next.config.ts.
+const HEAD_METADATA_TOKEN = "bi-head-metadata";
+const DETAIL_PAGE = /\/(?:item|seller)\/[^/]+\/?$/;
+
+// CDN-stored item and seller documents need their metadata rendered in <head>.
+function withHeadMetadata(request: NextRequest): NextRequest {
+  if (
+    (request.method !== "GET" && request.method !== "HEAD") ||
+    request.headers.has("rsc") ||
+    !DETAIL_PAGE.test(request.nextUrl.pathname)
+  ) {
+    return request;
+  }
+  const headers = new Headers(request.headers);
+  const userAgent = headers.get("user-agent") ?? "";
+  headers.set("user-agent", `${userAgent} ${HEAD_METADATA_TOKEN}`.trim());
+  return new NextRequest(request, { headers });
+}
+
 export default function proxy(request: NextRequest) {
-  return legacyRedirect(request) ?? intlMiddleware(request);
+  return legacyRedirect(request) ?? intlMiddleware(withHeadMetadata(request));
 }
 
 export const config = {
