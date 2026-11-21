@@ -680,7 +680,6 @@ export function ItemDetailOverlay() {
                               >
                                 <span className="relative inline-flex items-center justify-center size-6 rounded-full bg-surface text-xs font-medium text-foreground ring-1 ring-border overflow-hidden">
                                   {sellerImg ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
                                     <img
                                       src={sellerImg}
                                       alt=""

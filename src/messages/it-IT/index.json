@@ -174,15 +174,6 @@
     }
   },
   "home": {
-    "heroTitle": "L'Indice della Cannabis",
-    "heroSubtitle": "Sfoglia {itemCount} prodotti di {sellerCount} venditori",
-    "whatsNew": "Novità",
-    "recentlyAdded": "Aggiunto di recente",
-    "recentlyUpdated": "Aggiornato di recente",
-    "popular": "Popolare",
-    "topSellers": "Migliori venditori",
-    "communityReviews": "Recensioni della comunità",
-    "viewAll": "Visualizza tutto",
     "embassy": {
       "badge": "Hai bisogno di aiuto?",
       "title": "Ambasciata Little Biggy",
@@ -768,13 +759,6 @@
       }
     }
   },
-  "sort": {
-    "newest": "Più recenti",
-    "priceAsc": "Prezzo: Basso → Alto",
-    "priceDesc": "Prezzo: Alto → Basso",
-    "rating": "Più valutati",
-    "hot": "Il più caldo"
-  },
   "item": {
     "from": "da",
     "perGram": "/g",
@@ -924,22 +908,6 @@
       "lastKnownPrice": "Ultimo prezzo noto",
       "lastKnownShipping": "Ultima spedizione nota",
       "englishAvailable": "Questo annuncio è disponibile in inglese su biggyindex.com"
-    },
-    "legacyModal": {
-      "close": "Chiudi",
-      "itemNotFound": "Oggetto non trovato.",
-      "by": "di",
-      "unavailable": "N/A",
-      "variants": "Varianti",
-      "attributes": "Attributi",
-      "reviewsCount": "{count, plural, one {1 recensione} other {# recensioni}}",
-      "avgDelivery": "{days} giorni di consegna media",
-      "shipping": "Spedizione",
-      "freeAvailable": "Disponibile gratuitamente",
-      "firstSeen": "Prima vista: {date}",
-      "updated": "Aggiornato: {date}",
-      "viewOnLittleBiggy": "Vedi su LittleBiggy",
-      "fullPage": "Pagina intera"
     }
   },
   "seller": {

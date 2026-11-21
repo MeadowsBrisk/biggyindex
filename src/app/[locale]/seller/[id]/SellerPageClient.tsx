@@ -1,7 +1,7 @@
 "use client";
 
 import { useAtomValue } from "jotai";
-import { Circle, Package, Star, Truck } from "lucide-react";
+import { Circle, Package } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -16,6 +16,7 @@ import {
   SellerFeedbackActions,
 } from "@/components/SellerCommunityFeedback";
 import { ShowOriginalToggle } from "@/components/ShowOriginalToggle";
+import { MaskIcon } from "@/components/StarRating";
 import { cx } from "@/lib/cn";
 import { decodeEntities } from "@/lib/format";
 import { getItemPrimaryImage, getSellerImageUrl } from "@/lib/images";
@@ -114,13 +115,17 @@ function SellerItemCard({ item }: { item: Item }) {
           )}
           {item.rs?.avg != null && (
             <span className="inline-flex items-center gap-0.5">
-              <Star size={10} className="fill-amber-400 text-amber-400" />
+              <MaskIcon
+                name="star-filled"
+                size={10}
+                className="text-amber-400"
+              />
               {item.rs.avg.toFixed(1)}
             </span>
           )}
           {item.rs?.days != null && (
             <span className="inline-flex items-center gap-0.5">
-              <Truck size={10} />
+              <MaskIcon name="truck" size={10} />
               {Math.round(item.rs.days)}d
             </span>
           )}
@@ -333,9 +338,10 @@ export function SellerPageClient({
                     )}
                     {avgRating != null && (
                       <span className="inline-flex items-center gap-0.5">
-                        <Star
+                        <MaskIcon
+                          name="star-filled"
                           size={10}
-                          className="fill-amber-400 text-amber-400"
+                          className="text-amber-400"
                         />
                         {avgRating.toFixed(1)}/10
                       </span>

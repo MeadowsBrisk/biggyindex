@@ -1,12 +1,13 @@
 "use client";
 
 import { useSetAtom } from "jotai";
-import { Sparkles, Star } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { lazy, Suspense, useState } from "react";
 import { RelativeTime } from "@/components/home/RelativeTime";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
+import { StarRating } from "@/components/StarRating";
 import { CATEGORIES, type Category } from "@/lib/constants";
 import { decodeEntities } from "@/lib/format";
 import type { HomeCardItem } from "@/lib/home/feed";
@@ -15,8 +16,6 @@ import { expandedRefNumAtom, sellerModalIdAtom } from "@/store/atoms";
 const ImageZoomPreview = lazy(() => import("@/components/ImageZoomPreview"));
 
 export type HomeCardMode = "new" | "drop" | "updated";
-
-const STAR_POSITIONS = [0, 1, 2, 3, 4] as const;
 
 function formatPrice(
   min: number | null,
@@ -32,22 +31,13 @@ function formatPrice(
   return lo;
 }
 
-function StarRating({ avg }: { avg: number }) {
-  const stars = Math.round((avg / 10) * 5);
+function ItemStars({ avg }: { avg: number }) {
   return (
-    <span className="inline-flex items-center gap-0.5">
-      {STAR_POSITIONS.map((starIndex) => (
-        <Star
-          key={starIndex}
-          size={10}
-          className={
-            starIndex < stars
-              ? "fill-amber-400 text-amber-400"
-              : "fill-none text-muted-foreground"
-          }
-        />
-      ))}
-    </span>
+    <StarRating
+      filled={Math.round((avg / 10) * 5)}
+      size={10}
+      className="text-muted-foreground"
+    />
   );
 }
 
@@ -159,7 +149,6 @@ export function HomeItemCard({
         >
           {item.image ? (
             <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.image}
                 alt={name}
@@ -167,7 +156,6 @@ export function HomeItemCard({
                 className="card-image card-image--primary"
               />
               {secondImage && (
-                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={secondImage}
                   alt={t("alternateImageAlt", { item: name })}
@@ -227,7 +215,6 @@ export function HomeItemCard({
                     aria-label={t("viewSeller", { seller: sellerName })}
                   >
                     {item.sellerImageUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={item.sellerImageUrl}
                         alt={sellerName}
@@ -241,7 +228,6 @@ export function HomeItemCard({
                 ) : (
                   <span className="seller-card__avatar w-5! h-5! text-[9px]! rounded! shrink-0 overflow-hidden inline-flex items-center justify-center">
                     {item.sellerImageUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={item.sellerImageUrl}
                         alt={sellerName}
@@ -342,7 +328,7 @@ export function HomeItemCard({
               )}
               {reviewAvg != null && reviewCount != null && (
                 <span className="flex shrink-0 items-center gap-1">
-                  <StarRating avg={reviewAvg} />
+                  <ItemStars avg={reviewAvg} />
                   <span className="text-[10px] text-muted-foreground">
                     ({reviewCount})
                   </span>

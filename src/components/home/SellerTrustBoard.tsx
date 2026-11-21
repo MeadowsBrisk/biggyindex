@@ -125,7 +125,6 @@ function SellerAvatar({
   return (
     <SellerAvatarTooltip sellerName={seller.sellerName} imageUrl={avatarUrl}>
       {avatarUrl ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
         <img
           src={avatarUrl}
           alt={seller.sellerName}

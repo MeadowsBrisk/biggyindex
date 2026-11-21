@@ -152,7 +152,8 @@ export function Ticker({
     const lbl = lblRef.current;
     let pos = 0;
     let started = false;
-    let paused = false;
+    let hovered = false;
+    let focused = false;
     let dragging = false;
     let coasting = false;
     let vel = 0;
@@ -197,7 +198,7 @@ export function Ticker({
         apply();
         return;
       }
-      if (!reduced && !paused && seqWRef.current > 0) {
+      if (!reduced && !hovered && !focused && seqWRef.current > 0) {
         pos -= SPEED_PX_PER_S * dt;
         apply();
       }
@@ -205,10 +206,17 @@ export function Ticker({
     rafId = requestAnimationFrame(frame);
 
     const onEnter = () => {
-      paused = true;
+      hovered = true;
     };
     const onLeave = () => {
-      paused = false;
+      hovered = false;
+    };
+    const onFocusIn = () => {
+      focused = true;
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      const next = e.relatedTarget;
+      focused = next instanceof Node && viewport.contains(next);
     };
 
     let samples: { t: number; x: number }[] = [];
@@ -300,6 +308,8 @@ export function Ticker({
 
     viewport.addEventListener("pointerenter", onEnter);
     viewport.addEventListener("pointerleave", onLeave);
+    viewport.addEventListener("focusin", onFocusIn);
+    viewport.addEventListener("focusout", onFocusOut);
     viewport.addEventListener("pointerdown", onPointerDown);
     // Window-level so a sub-threshold press released off the strip still ends the gesture.
     window.addEventListener("pointermove", onPointerMove);
@@ -314,6 +324,8 @@ export function Ticker({
       track.style.transform = "";
       viewport.removeEventListener("pointerenter", onEnter);
       viewport.removeEventListener("pointerleave", onLeave);
+      viewport.removeEventListener("focusin", onFocusIn);
+      viewport.removeEventListener("focusout", onFocusOut);
       viewport.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);

@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ReviewPhotoImg } from "@/components/ReviewPhotoImg";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
+import { MaskIcon, StarRating } from "@/components/StarRating";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { getSellerImageUrl, toIconVariantUrl } from "@/lib/images";
@@ -51,8 +52,6 @@ interface CommunityReviewsProps {
   now: number;
 }
 
-const STAR_POSITIONS = [0, 1, 2, 3, 4] as const;
-
 interface TimeAgoCopy {
   justNow: string;
   minutesAgo: (count: number) => string;
@@ -80,57 +79,29 @@ interface CommunityReviewCopy {
   time: TimeAgoCopy;
 }
 
-function StarRating({
-  rating,
-  max = 5,
-  size = 11,
-}: {
-  rating: number;
-  max?: number;
-  size?: number;
-}) {
-  const stars = Math.round((rating / 10) * max);
+function ReviewStars({ rating, size = 11 }: { rating: number; size?: number }) {
   return (
-    <div className="flex items-center gap-0.5">
-      {STAR_POSITIONS.slice(0, max).map((starIndex) => (
-        <Star
-          key={starIndex}
-          size={size}
-          className={
-            starIndex < stars
-              ? "fill-amber-400 text-amber-400"
-              : "fill-none text-white/30"
-          }
-        />
-      ))}
-    </div>
+    <StarRating
+      filled={Math.round((rating / 10) * 5)}
+      size={size}
+      className="text-white/30"
+    />
   );
 }
 
-function StarRatingDark({
+function ReviewStarsDark({
   rating,
-  max = 5,
   size = 10,
 }: {
   rating: number;
-  max?: number;
   size?: number;
 }) {
-  const stars = Math.round((rating / 10) * max);
   return (
-    <div className="flex items-center gap-0.5">
-      {STAR_POSITIONS.slice(0, max).map((starIndex) => (
-        <Star
-          key={starIndex}
-          size={size}
-          className={
-            starIndex < stars
-              ? "fill-amber-400 text-amber-400"
-              : "fill-none text-foreground/15"
-          }
-        />
-      ))}
-    </div>
+    <StarRating
+      filled={Math.round((rating / 10) * 5)}
+      size={size}
+      className="text-foreground/15"
+    />
   );
 }
 
@@ -222,7 +193,7 @@ function PhotoReviewCard({
       )}
       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
       <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-3 pt-3">
-        <StarRating rating={review.rating} size={12} />
+        <ReviewStars rating={review.rating} size={12} />
         <span className="text-[10px] text-white/50 font-medium">
           {timeAgo(review.createdAt, copy.time, now)}
         </span>
@@ -266,7 +237,7 @@ function PhotoReviewCard({
           </div>
           {review.daysToArrive != null && (
             <div className="flex items-center gap-1 shrink-0">
-              <Truck size={9} className="text-white/40" />
+              <MaskIcon name="truck" size={9} className="text-white/40" />
               <span className="text-[9px] text-white/40">
                 {copy.deliveryDays(review.daysToArrive)}
               </span>
@@ -339,7 +310,7 @@ function MarqueeReviewCard({
     <>
       {/* Top: stars + time */}
       <div className="flex items-center justify-between mb-1.5 shrink-0">
-        <StarRatingDark rating={review.rating} size={10} />
+        <ReviewStarsDark rating={review.rating} size={10} />
         <span className="text-[10px] text-muted-foreground shrink-0 ml-2">
           {timeAgo(review.createdAt, copy.time, now)}
         </span>
@@ -410,7 +381,11 @@ function MarqueeReviewCard({
           </SellerAvatarTooltip>
           {review.daysToArrive != null && (
             <div className="flex items-center gap-1 rounded-full bg-surface px-1.5 py-0.5">
-              <Truck size={9} className="text-muted-foreground" />
+              <MaskIcon
+                name="truck"
+                size={9}
+                className="text-muted-foreground"
+              />
               <span className="text-[9px] font-medium text-muted-foreground">
                 {copy.deliveryDays(review.daysToArrive)}
               </span>

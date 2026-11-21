@@ -174,15 +174,6 @@
     }
   },
   "home": {
-    "heroTitle": "Index konopí",
-    "heroSubtitle": "Prohlédněte si {itemCount} produkty od {sellerCount} prodejců",
-    "whatsNew": "Co je nového",
-    "recentlyAdded": "Nedávno přidáno",
-    "recentlyUpdated": "Nedávno aktualizováno",
-    "popular": "Populární",
-    "topSellers": "Nejlepší prodejci",
-    "communityReviews": "Recenze komunity",
-    "viewAll": "Zobrazit vše",
     "embassy": {
       "badge": "Potřebujete pomoc?",
       "title": "Little Biggy ambasáda",
@@ -768,13 +759,6 @@
       }
     }
   },
-  "sort": {
-    "newest": "Nejnovější",
-    "priceAsc": "Cena: Nízká → Vysoká",
-    "priceDesc": "Cena: Vysoká → nízká",
-    "rating": "Nejlépe hodnocené",
-    "hot": "Nejžhavější"
-  },
   "item": {
     "from": "od",
     "perGram": "/g",
@@ -924,22 +908,6 @@
       "lastKnownPrice": "Poslední známá cena",
       "lastKnownShipping": "Poslední známé poštovné",
       "englishAvailable": "Tato nabídka je v angličtině dostupná na biggyindex.com"
-    },
-    "legacyModal": {
-      "close": "Zavřít",
-      "itemNotFound": "Položka nenalezena.",
-      "by": "od",
-      "unavailable": "N/A",
-      "variants": "Varianty",
-      "attributes": "Atributy",
-      "reviewsCount": "{count, plural, one {1 recenze} few {# recenze} other {# recenzí}}",
-      "avgDelivery": "{days} dní průměrné doručení",
-      "shipping": "Doprava",
-      "freeAvailable": "Zdarma dostupné",
-      "firstSeen": "Poprvé viděn: {date}",
-      "updated": "Aktualizováno: {date}",
-      "viewOnLittleBiggy": "Zobrazit na LittleBiggy",
-      "fullPage": "Celá stránka"
     }
   },
   "seller": {

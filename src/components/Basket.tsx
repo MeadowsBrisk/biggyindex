@@ -475,7 +475,6 @@ function BasketLine({
           >
             {/* Plain <img> — src is already an optimised R2 CDN AVIF; next/image
                 would re-process it through Netlify's image CDN. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={entry.imageUrl}
               alt={entry.name}

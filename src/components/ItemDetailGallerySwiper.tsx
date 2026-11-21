@@ -52,7 +52,6 @@ export default function ItemDetailGallerySwiper({
             onClick={() => onZoom(index)}
             className="w-full h-full focus:outline-none"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
               alt={alt}

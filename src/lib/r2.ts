@@ -169,22 +169,6 @@ export async function readR2JSON<T = unknown>(key: string): Promise<T | null> {
 }
 
 /**
- * Read raw bytes from the R2 data bucket (public).
- */
-export async function readR2Raw(key: string): Promise<ArrayBuffer | null> {
-  if (!DATA_BASE) return null;
-
-  const url = `${DATA_BASE}/${key}`;
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return null;
-    return await res.arrayBuffer();
-  } catch {
-    return null;
-  }
-}
-
-/**
  * Build a public image URL from an item's image key.
  */
 export function imageUrl(key: string): string {

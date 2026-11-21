@@ -174,15 +174,6 @@
     }
   },
   "home": {
-    "heroTitle": "Ο Δείκτης Κάνναβης",
-    "heroSubtitle": "Περιηγηθείτε στα προϊόντα {itemCount} από τους πωλητές {sellerCount}",
-    "whatsNew": "Τι νέα",
-    "recentlyAdded": "Προστέθηκαν πρόσφατα",
-    "recentlyUpdated": "Πρόσφατα ενημερώθηκε",
-    "popular": "Δημοφιλές",
-    "topSellers": "Κορυφαίοι πωλητές",
-    "communityReviews": "Κριτικές κοινότητας",
-    "viewAll": "Προβολή όλων",
     "embassy": {
       "badge": "Χρειάζεστε βοήθεια;",
       "title": "Πρεσβεία Little Biggy",
@@ -768,13 +759,6 @@
       }
     }
   },
-  "sort": {
-    "newest": "Νεότερο",
-    "priceAsc": "Τιμή: Χαμηλή → Υψηλή",
-    "priceDesc": "Τιμή: Υψηλή → Χαμηλή",
-    "rating": "Κορυφαία βαθμολογία",
-    "hot": "Το πιο καυτό"
-  },
   "item": {
     "from": "από",
     "perGram": "/γ",
@@ -924,22 +908,6 @@
       "lastKnownPrice": "Τελευταία γνωστή τιμή",
       "lastKnownShipping": "Τελευταία γνωστά μεταφορικά",
       "englishAvailable": "Αυτή η καταχώριση είναι διαθέσιμη στα αγγλικά στο biggyindex.com"
-    },
-    "legacyModal": {
-      "close": "Κλείσιμο",
-      "itemNotFound": "Το αντικείμενο δεν βρέθηκε.",
-      "by": "από τον",
-      "unavailable": "Δ/Υ",
-      "variants": "Παραλλαγές",
-      "attributes": "Χαρακτηριστικά",
-      "reviewsCount": "{count, plural, one {1 κριτική} other {# κριτικές}}",
-      "avgDelivery": "{days} ημέρες μέση παράδοση",
-      "shipping": "Αποστολή",
-      "freeAvailable": "Δωρεάν διαθέσιμο",
-      "firstSeen": "Πρώτη εμφάνιση: {date}",
-      "updated": "Ανανεώθηκε: {date}",
-      "viewOnLittleBiggy": "Προβολή στο LittleBiggy",
-      "fullPage": "Ολοσέλιδο"
     }
   },
   "seller": {

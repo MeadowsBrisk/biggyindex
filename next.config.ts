@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     "i",
   ),
   cacheComponents: true,
+  partialPrefetching: false,
   // `partialPrefetching` is deliberately OFF: with a `[locale]` root param
   // the layout must await `params`, which excludes every route from instant
   // shells, and the fix (next/root-params) doesn't resolve under Turbopack
@@ -191,7 +192,13 @@ const nextConfig: NextConfig = {
       `/${LOCALE_SEG}/category/:slug*`,
     ].map((source) => ({
       source,
-      headers: [{ key: "Netlify-CDN-Cache-Control", value: durable }],
+      headers: [
+        { key: "Netlify-CDN-Cache-Control", value: durable },
+        {
+          key: "Vercel-CDN-Cache-Control",
+          value: "public, s-maxage=43200, stale-while-revalidate=86400",
+        },
+      ],
     }));
 
     // /robots.txt needs no rule here: it is a route handler

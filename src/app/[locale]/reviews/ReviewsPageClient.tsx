@@ -1,11 +1,12 @@
 "use client";
 
 import { useSetAtom } from "jotai";
-import { Camera, MessageSquare, Star, Truck } from "lucide-react";
+import { Camera, MessageSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { ReviewPhotoImg } from "@/components/ReviewPhotoImg";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
+import { MaskIcon, StarRating } from "@/components/StarRating";
 import { getReviewPhotoUrl, getSellerImageUrl } from "@/lib/images";
 import { expandedRefNumAtom, sellerModalIdAtom } from "@/store/atoms";
 
@@ -48,40 +49,17 @@ function panelClass(score: number | null): string {
   return "border-red-500/20 bg-red-500/5";
 }
 
-function StarRating({ rating }: { rating: number }) {
-  const total = 5;
+function ReviewStars({ rating }: { rating: number }) {
   const starValue = Math.max(0, Math.min(10, rating)) / 2;
+  const full = Math.floor(starValue);
   return (
-    <div className="flex items-center gap-0.5" title={`${rating}/10`}>
-      {Array.from({ length: total }, (_, i) => {
-        const isFull = starValue >= i + 1;
-        const isHalf = !isFull && starValue > i && starValue < i + 1;
-        return (
-          <span key={`star-${i}`} className="relative inline-flex h-3.5 w-3.5">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="absolute inset-0 h-full w-full"
-            >
-              <path
-                className="fill-border"
-                d="M12 2.5 14.9 8l6.1.9-4.4 4.3 1 6.2L12 16.9 6.4 19.4l1-6.2-4.4-4.3L9.1 8z"
-              />
-              {(isFull || isHalf) && (
-                <path
-                  className="fill-primary"
-                  d={
-                    isHalf
-                      ? "M12 2.5 12 16.9 6.4 19.4l1-6.2-4.4-4.3L9.1 8z"
-                      : "M12 2.5 14.9 8l6.1.9-4.4 4.3 1 6.2L12 16.9 6.4 19.4l1-6.2-4.4-4.3L9.1 8z"
-                  }
-                />
-              )}
-            </svg>
-          </span>
-        );
-      })}
-    </div>
+    <StarRating
+      filled={starValue > full ? full + 0.5 : full}
+      size={14}
+      variant="solid"
+      className="text-border"
+      title={`${rating}/10`}
+    />
   );
 }
 
@@ -183,7 +161,6 @@ function ReviewRow({ review, now }: { review: ReviewCardData; now: number }) {
   );
 
   const itemThumb = hasItemImage ? (
-    /* eslint-disable-next-line @next/next/no-img-element */
     <img
       src={review.itemImageUrl}
       alt={review.itemName ?? ""}
@@ -249,7 +226,6 @@ function ReviewRow({ review, now }: { review: ReviewCardData; now: number }) {
               title={review.sellerName}
             >
               {sellerAvatar ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={sellerAvatar}
                   alt={review.sellerName}
@@ -310,10 +286,10 @@ function ReviewRow({ review, now }: { review: ReviewCardData; now: number }) {
 
             {/* Stars + arrival + time — same line */}
             <div className="flex items-center gap-2.5 mt-1">
-              <StarRating rating={review.rating} />
+              <ReviewStars rating={review.rating} />
               {arrival && (
                 <span className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-                  <Truck size={11} />
+                  <MaskIcon name="truck" size={11} />
                   {arrivalText}
                 </span>
               )}

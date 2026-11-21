@@ -13,7 +13,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { ArrowRight, ExternalLink, Star, Truck, User, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Truck, User, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   lazy,
@@ -25,6 +25,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { ReviewPhotoImg } from "@/components/ReviewPhotoImg";
+import { StarRating } from "@/components/StarRating";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useHistoryState } from "@/hooks/useHistoryState";
 import { useLBGuideGate } from "@/hooks/useLBGuideGate";
@@ -41,7 +42,6 @@ import {
 } from "@/store/atoms";
 
 const ImageZoomPreview = lazy(() => import("@/components/ImageZoomPreview"));
-const STAR_POSITIONS = [0, 1, 2, 3, 4] as const;
 
 interface TimeAgoParts {
   key:
@@ -70,25 +70,13 @@ function timeAgoParts(dateStr: string, now: number): TimeAgoParts {
 }
 
 function Stars({ rating }: { rating: number }) {
-  const stars = Math.round((rating / 10) * 5);
   return (
-    <div
-      className="flex items-center gap-0.5"
-      role="img"
-      aria-label={`${rating}/10`}
-    >
-      {STAR_POSITIONS.map((i) => (
-        <Star
-          key={i}
-          size={14}
-          className={
-            i < stars
-              ? "fill-amber-400 text-amber-400"
-              : "fill-none text-foreground/20"
-          }
-        />
-      ))}
-    </div>
+    <StarRating
+      filled={Math.round((rating / 10) * 5)}
+      size={14}
+      className="text-foreground/20"
+      label={`${rating}/10`}
+    />
   );
 }
 

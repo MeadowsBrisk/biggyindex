@@ -8,8 +8,15 @@ import {
   TrendingDown,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ComponentType } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentType, KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Swiper as SwiperInstance } from "swiper/types";
 import type { HomeCarouselSlide } from "@/components/home/HomeCarousel";
 import {
@@ -62,8 +69,28 @@ export function HomeTabs({
   const current = tabs.find((tab) => tab.key === active) ?? tabs[0];
   const items = current ? lists[current.key] : [];
 
+  const baseId = useId();
+  const tabId = (key: keyof HomeTabLists) => `${baseId}-tab-${key}`;
+  const panelId = `${baseId}-panel`;
+  const tabRefs = useRef(new Map<keyof HomeTabLists, HTMLButtonElement>());
+
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const from = tabs.findIndex((tab) => tab.key === current?.key);
+    let to: number;
+    if (e.key === "ArrowRight") to = (from + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") to = (from - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") to = 0;
+    else if (e.key === "End") to = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    const next = tabs[to];
+    if (!next) return;
+    setActive(next.key);
+    tabRefs.current.get(next.key)?.focus();
+  };
+
   const stripRef = useRef<HTMLDivElement | null>(null);
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const scrollerRef = useRef<HTMLElement | null>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const [Carousel, setCarousel] = useState<HomeCarouselComponent | null>(null);
 
@@ -150,11 +177,19 @@ export function HomeTabs({
               return (
                 <button
                   key={tab.key}
+                  ref={(node) => {
+                    if (node) tabRefs.current.set(tab.key, node);
+                    else tabRefs.current.delete(tab.key);
+                  }}
                   type="button"
                   role="tab"
+                  id={tabId(tab.key)}
                   aria-selected={on}
+                  aria-controls={panelId}
+                  tabIndex={on ? 0 : -1}
                   className={`home-tab${on ? " home-tab--on" : ""}`}
                   onClick={() => setActive(tab.key)}
+                  onKeyDown={onTabKeyDown}
                 >
                   <Icon size={14} />
                   {t(`tabs.${tab.key}`)}
@@ -186,13 +221,19 @@ export function HomeTabs({
 
       <div ref={stripRef} className="home-strip">
         {/* Re-keyed per tab so the scroll position and Swiper instance reset. */}
-        <div key={current.key}>
+        <div
+          key={current.key}
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={tabId(current.key)}
+        >
           {Carousel ? (
             <Carousel slides={slides} onSwiper={handleSwiper} />
           ) : (
-            <div
+            <section
               ref={scrollerRef}
               className="home-strip-scroller"
+              aria-labelledby={tabId(current.key)}
               // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontal scroller must be keyboard-scrollable
               tabIndex={0}
             >
@@ -201,7 +242,7 @@ export function HomeTabs({
                   {slide.content}
                 </div>
               ))}
-            </div>
+            </section>
           )}
         </div>
       </div>

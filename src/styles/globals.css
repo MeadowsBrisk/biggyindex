@@ -12,6 +12,7 @@
 @import "../styles/elements/active-bar.css";
 @import "../styles/elements/reveal.css";
 @import "../styles/elements/sidebar.css";
+@import "../styles/elements/rating-icons.css";
 @import "../styles/components/home.css";
 
 @keyframes fadeIn {
@@ -68,12 +69,12 @@ html {
     --surface-hover: #eef2ee;
     --border: #d4ddd4;
     --muted: #5f7060;
-    --muted-foreground: #8a9b8c;
+    --muted-foreground: #667768;
     --card: #ffffff;
     --card-hover: #f5f8f5;
 
     /* Brand — green */
-    --primary: #16a34a;
+    --primary: #107937;
     --primary-foreground: #f0fdf4;
     --accent: #22c55e;
     --accent-foreground: #ffffff;

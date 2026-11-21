@@ -206,6 +206,7 @@ export function HeroSearch({
         <input
           type="search"
           role="combobox"
+          aria-label={t("button")}
           aria-expanded={showDrop}
           aria-controls={`${baseId}-list`}
           aria-autocomplete="list"
@@ -232,12 +233,7 @@ export function HeroSearch({
       </div>
 
       {showDrop && (
-        <div
-          className="home-sdrop"
-          id={`${baseId}-list`}
-          role="listbox"
-          aria-label={t("resultsAria")}
-        >
+        <div className="home-sdrop">
           {loading && !index && (
             <div className="home-sdrop-loading">
               <span className="home-sdrop-spin" aria-hidden />
@@ -245,132 +241,160 @@ export function HeroSearch({
             </div>
           )}
 
-          {index && results && results.items.length > 0 && (
-            <>
-              <div className="home-sdrop-lbl">{t("items")}</div>
-              {results.items.map((it, i) => {
-                const img = getImageUrl(it.ih ?? undefined, undefined, "icon");
-                const sub = [it.s, categoryLabel(it.c)]
-                  .filter(Boolean)
-                  .join(" · ");
-                return (
-                  <button
-                    key={it.r}
-                    type="button"
-                    {...rowProps(i)}
-                    onClick={() => activate(i)}
-                  >
-                    <span className="home-sdrop-thumb">
-                      {img && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" loading="lazy" />
-                      )}
-                    </span>
-                    <span className="home-sdrop-tx">
-                      <span className="home-sdrop-name">
-                        {decodeEntities(it.n)}
-                      </span>
-                      <span className="home-sdrop-sub">{sub}</span>
-                    </span>
-                    {it.so === 1 ? (
-                      <span className="home-sdrop-price home-sdrop-price--out">
-                        {tFeed("soldOut")}
-                      </span>
-                    ) : (
-                      it.u != null && (
-                        <span className="home-sdrop-price">
-                          {symbol}
-                          {(it.u * rate).toFixed(2)}
-                        </span>
-                      )
-                    )}
-                  </button>
-                );
-              })}
-            </>
-          )}
-
-          {index && results && results.sellers.length > 0 && (
-            <>
-              <div className="home-sdrop-lbl">{t("sellers")}</div>
-              {results.sellers.map((s, j) => {
-                const gi = results.items.length + j;
-                const logo = sellerImage(s.img);
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    {...rowProps(gi)}
-                    onClick={() => activate(gi)}
-                  >
-                    <span className="seller-card__avatar home-sdrop-ava">
-                      {logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={logo} alt="" loading="lazy" />
-                      ) : (
-                        initialOf(s.n)
-                      )}
-                    </span>
-                    <span className="home-sdrop-tx">
-                      <span className="home-sdrop-name">{s.n}</span>
-                      <span className="home-sdrop-sub">
-                        {t("listings", { count: s.cnt })}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </>
-          )}
-
-          {index && results && results.categories.length > 0 && (
-            <>
-              <div className="home-sdrop-lbl">{t("categories")}</div>
-              {results.categories.map((c, k) => {
-                const gi = results.items.length + results.sellers.length + k;
-                const meta = getCategoryMeta(c.n);
-                const Icon = meta.icon;
-                return (
-                  <button
-                    key={c.n}
-                    type="button"
-                    {...rowProps(gi)}
-                    onClick={() => activate(gi)}
-                  >
-                    <span className={`home-sdrop-cat ${meta.tintClass}`}>
-                      <Icon size={15} strokeWidth={2.25} />
-                    </span>
-                    <span className="home-sdrop-tx">
-                      <span className="home-sdrop-name">
-                        {categoryLabel(c.n)}
-                      </span>
-                      <span className="home-sdrop-sub">
-                        {t("listings", { count: c.cnt })}
-                      </span>
-                    </span>
-                    <ArrowRight className="home-arrow" size={14} aria-hidden />
-                  </button>
-                );
-              })}
-            </>
-          )}
-
           {index && !hasResults && (
             <div className="home-sdrop-empty">{t("noMatches", { term })}</div>
           )}
 
-          <button
-            type="button"
-            id={optionId(seeAllIndex)}
-            role="option"
-            aria-selected={active === seeAllIndex}
-            className={`home-sdrop-all${active === seeAllIndex ? " is-active" : ""}`}
-            onMouseEnter={() => setActive(seeAllIndex)}
-            onClick={goAll}
+          <div
+            id={`${baseId}-list`}
+            role="listbox"
+            aria-label={t("resultsAria")}
           >
-            {t("seeAll", { term })}
-            <ArrowRight className="home-arrow" size={14} aria-hidden />
-          </button>
+            {index && results && results.items.length > 0 && (
+              <div role="group" aria-labelledby={`${baseId}-lbl-items`}>
+                <div
+                  className="home-sdrop-lbl"
+                  id={`${baseId}-lbl-items`}
+                  role="presentation"
+                >
+                  {t("items")}
+                </div>
+                {results.items.map((it, i) => {
+                  const img = getImageUrl(
+                    it.ih ?? undefined,
+                    undefined,
+                    "icon",
+                  );
+                  const sub = [it.s, categoryLabel(it.c)]
+                    .filter(Boolean)
+                    .join(" · ");
+                  return (
+                    <button
+                      key={it.r}
+                      type="button"
+                      {...rowProps(i)}
+                      onClick={() => activate(i)}
+                    >
+                      <span className="home-sdrop-thumb">
+                        {img && <img src={img} alt="" loading="lazy" />}
+                      </span>
+                      <span className="home-sdrop-tx">
+                        <span className="home-sdrop-name">
+                          {decodeEntities(it.n)}
+                        </span>
+                        <span className="home-sdrop-sub">{sub}</span>
+                      </span>
+                      {it.so === 1 ? (
+                        <span className="home-sdrop-price home-sdrop-price--out">
+                          {tFeed("soldOut")}
+                        </span>
+                      ) : (
+                        it.u != null && (
+                          <span className="home-sdrop-price">
+                            {symbol}
+                            {(it.u * rate).toFixed(2)}
+                          </span>
+                        )
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {index && results && results.sellers.length > 0 && (
+              <div role="group" aria-labelledby={`${baseId}-lbl-sellers`}>
+                <div
+                  className="home-sdrop-lbl"
+                  id={`${baseId}-lbl-sellers`}
+                  role="presentation"
+                >
+                  {t("sellers")}
+                </div>
+                {results.sellers.map((s, j) => {
+                  const gi = results.items.length + j;
+                  const logo = sellerImage(s.img);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      {...rowProps(gi)}
+                      onClick={() => activate(gi)}
+                    >
+                      <span className="seller-card__avatar home-sdrop-ava">
+                        {logo ? (
+                          <img src={logo} alt="" loading="lazy" />
+                        ) : (
+                          initialOf(s.n)
+                        )}
+                      </span>
+                      <span className="home-sdrop-tx">
+                        <span className="home-sdrop-name">{s.n}</span>
+                        <span className="home-sdrop-sub">
+                          {t("listings", { count: s.cnt })}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {index && results && results.categories.length > 0 && (
+              <div role="group" aria-labelledby={`${baseId}-lbl-categories`}>
+                <div
+                  className="home-sdrop-lbl"
+                  id={`${baseId}-lbl-categories`}
+                  role="presentation"
+                >
+                  {t("categories")}
+                </div>
+                {results.categories.map((c, k) => {
+                  const gi = results.items.length + results.sellers.length + k;
+                  const meta = getCategoryMeta(c.n);
+                  const Icon = meta.icon;
+                  return (
+                    <button
+                      key={c.n}
+                      type="button"
+                      {...rowProps(gi)}
+                      onClick={() => activate(gi)}
+                    >
+                      <span className={`home-sdrop-cat ${meta.tintClass}`}>
+                        <Icon size={15} strokeWidth={2.25} />
+                      </span>
+                      <span className="home-sdrop-tx">
+                        <span className="home-sdrop-name">
+                          {categoryLabel(c.n)}
+                        </span>
+                        <span className="home-sdrop-sub">
+                          {t("listings", { count: c.cnt })}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className="home-arrow"
+                        size={14}
+                        aria-hidden
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <button
+              type="button"
+              id={optionId(seeAllIndex)}
+              role="option"
+              aria-selected={active === seeAllIndex}
+              className={`home-sdrop-all${active === seeAllIndex ? " is-active" : ""}`}
+              onMouseEnter={() => setActive(seeAllIndex)}
+              onClick={goAll}
+            >
+              {t("seeAll", { term })}
+              <ArrowRight className="home-arrow" size={14} aria-hidden />
+            </button>
+          </div>
         </div>
       )}
     </div>

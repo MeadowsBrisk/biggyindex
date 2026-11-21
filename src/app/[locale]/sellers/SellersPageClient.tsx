@@ -8,13 +8,12 @@ import {
   Circle,
   Search,
   ShieldCheck,
-  Star,
-  Truck,
 } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
+import { MaskIcon } from "@/components/StarRating";
 import { getSellerImageUrl } from "@/lib/images";
 import { countActiveSellers } from "@/lib/sellers";
 import type { Seller } from "@/lib/types";
@@ -113,7 +112,6 @@ function LbAvatar({
   return (
     <SellerAvatarTooltip sellerName={entry.sellerName} imageUrl={avatarUrl}>
       {avatarUrl ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
         <img
           src={avatarUrl}
           alt={entry.sellerName}
@@ -660,7 +658,6 @@ export function SellersPageClient({
                             >
                               <div className="relative shrink-0">
                                 {avatarUrl ? (
-                                  /* eslint-disable-next-line @next/next/no-img-element */
                                   <img
                                     src={avatarUrl}
                                     alt={seller.name}
@@ -730,14 +727,19 @@ export function SellersPageClient({
                       </span>
 
                       <div className="flex items-center gap-1 justify-end">
-                        <Star
-                          size={12}
-                          className={
-                            (seller.averageRating ?? 0) >= 8
-                              ? "fill-amber-400 text-amber-400"
-                              : "fill-none text-muted"
-                          }
-                        />
+                        {(seller.averageRating ?? 0) >= 8 ? (
+                          <MaskIcon
+                            name="star-filled"
+                            size={12}
+                            className="text-amber-400"
+                          />
+                        ) : (
+                          <MaskIcon
+                            name="star"
+                            size={12}
+                            className="text-muted"
+                          />
+                        )}
                         <span className="text-sm text-foreground tabular-nums">
                           {seller.averageRating != null
                             ? seller.averageRating.toFixed(1)
@@ -746,7 +748,11 @@ export function SellersPageClient({
                       </div>
 
                       <div className="flex items-center gap-1 justify-end">
-                        <Truck size={11} className="text-muted" />
+                        <MaskIcon
+                          name="truck"
+                          size={11}
+                          className="text-muted"
+                        />
                         <span className="text-sm text-foreground tabular-nums">
                           {seller.averageDaysToArrive != null
                             ? `${seller.averageDaysToArrive.toFixed(1)}d`

@@ -160,7 +160,6 @@ function SeedCard({
                the img from the HTML; only the header auto-emit is
                suppressed. */
             <picture>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imageUrl}
                 srcSet={imageSrcSet}

@@ -17,7 +17,6 @@ import type { Locale } from "./routing";
  *                 namespace, never promote to the client list
  *   - category  → category/[slug]/page.tsx (getTranslations) — large
  *                 namespace, never promote to the client list
- *   - sort      → no consumer; client sort UI uses browse.toolbar.sort
  *
  * DOTTED PATHS ARE SUPPORTED. An entry may be a top-level namespace ("home") or
  * a dotted sub-path ("footer.statusLink"). A dotted entry ships ONLY that
@@ -36,22 +35,47 @@ import type { Locale } from "./routing";
  */
 export const CLIENT_NAMESPACES = [
   "basket",
-  "browse",
+  "browse.activeBar",
+  "browse.adjustFilters",
+  "browse.card",
+  "browse.filters",
+  "browse.noItemsFound",
+  "browse.priceRange",
+  "browse.toolbar",
   "categories",
   "common",
-  "errors",
+  "errors.browse",
+  "errors.global",
+  "errors.item",
   "footer.statusLink",
   "header",
-  "home",
-  "item",
+  "home.communityReviewsSection",
+  "home.embassy",
+  "home.faq",
+  "home.feed",
+  "home.hero.leaf",
+  "home.hero.search",
+  "home.photoReviewModal",
+  "home.quickStart",
+  "home.sellerTrust",
+  "home.ticker",
+  "home.time",
+  "item.detail",
   "lbGuide",
   "littleBiggyStatus.status",
   "markets",
   "nav",
   "reviews",
-  "seller",
+  "seller.detail",
+  "seller.error",
+  "seller.modal",
+  "seller.offWall",
+  "seller.page",
+  "seller.submit",
   "settings",
-  "suggest",
+  "suggest.form",
+  "suggest.link",
+  "suggest.page.error",
 ] as const;
 
 export type ClientNamespace = (typeof CLIENT_NAMESPACES)[number];

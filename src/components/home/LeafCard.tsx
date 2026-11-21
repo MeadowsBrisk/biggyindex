@@ -148,10 +148,7 @@ export function LeafCard({
   };
 
   return (
-    <div
-      className={`home-leaf-card${isPreview ? " is-preview" : ""}`}
-      aria-live="polite"
-    >
+    <div className={`home-leaf-card${isPreview ? " is-preview" : ""}`}>
       <div className="home-leaf-head">
         <div className="home-leaf-scope">
           <span className="home-leaf-pill">
@@ -161,7 +158,11 @@ export function LeafCard({
                 ? t("scope.preview")
                 : t("scope.category")}
           </span>
-          <span className="home-leaf-scope-name">
+          <span
+            className="home-leaf-scope-name"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {cat ? categoryName(cat.c) : t("allCategories")}
           </span>
           {pinned && (

@@ -17,11 +17,6 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
-/** Display names for categories (camelCase → human-readable) */
-export const CATEGORY_LABELS: Record<string, string> = {
-  PreRolls: "Pre-Rolls",
-};
-
 /** Supported markets */
 export const MARKETS: Market[] = [
   {

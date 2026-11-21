@@ -1,6 +1,5 @@
 "use client";
 
-import { Truck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   lazy,
@@ -13,6 +12,7 @@ import {
 } from "react";
 import { ReviewPhotoImg } from "@/components/ReviewPhotoImg";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
+import { MaskIcon } from "@/components/StarRating";
 import { cx } from "@/lib/cn";
 import { decodeEntities } from "@/lib/format";
 import { getReviewPhotoUrl } from "@/lib/images";
@@ -266,7 +266,7 @@ export function ReviewCard({
           <>
             <div className="review-divider" />
             <div className="review-footer">
-              <Truck size={11} />
+              <MaskIcon name="truck" size={11} />
               <span>{review.daysToArrive}d</span>
             </div>
           </>

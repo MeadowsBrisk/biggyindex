@@ -837,7 +837,6 @@ function ItemCardInner({
           >
             {hasImage ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumbSrc}
                   srcSet={thumbSrcSet}
@@ -849,7 +848,6 @@ function ItemCardInner({
                 />
                 {/* Second image hover — always rendered if available */}
                 {hoverSrc && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={hoverSrc}
                     srcSet={hoverSrcSet}
@@ -1014,7 +1012,6 @@ function ItemCardInner({
                       />
                     )}
                     {sellerAvatarUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={sellerAvatarUrl}
                         alt={item.sn ?? ""}

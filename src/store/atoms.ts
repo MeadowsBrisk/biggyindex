@@ -19,6 +19,7 @@ import {
   type SellerSelection,
 } from "@/lib/browse/filter-engine";
 import { buildItemIndex, isSoldOut } from "@/lib/browse/item-index";
+import { FALLBACK_USD_RATES } from "@/lib/market/rates";
 import { isOffWall, isOffWallShown, type OffWallKind } from "@/lib/off-wall";
 import type { OutboundEvent } from "@/lib/tracking/outbound";
 import type {
@@ -607,7 +608,9 @@ function marketNativeCurrency(market: string): DisplayCurrency {
 }
 
 /** Live exchange rates: { GBP: 0.79, EUR: 0.92, CZK: 22.5, PLN: 4.0, ... } keyed from USD base */
-export const exchangeRatesAtom = atom<Record<string, number>>({});
+export const exchangeRatesAtom = atom<Record<string, number>>({
+  ...FALLBACK_USD_RATES,
+});
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
   USD: "$",
@@ -626,12 +629,16 @@ export const currencyDisplayAtom = atom((get) => {
   const dc = get(displayCurrencyAtom);
   if (dc === "USD") return { symbol: "$", rate: 1 };
 
-  const rates = get(exchangeRatesAtom);
-  const rate = rates[dc];
-  return {
-    symbol: CURRENCY_SYMBOLS[dc] ?? dc,
-    rate: typeof rate === "number" && rate > 0 ? rate : 1,
-  };
+  const live = get(exchangeRatesAtom)[dc];
+  const fallback = FALLBACK_USD_RATES[dc];
+  const rate =
+    typeof live === "number" && live > 0
+      ? live
+      : typeof fallback === "number" && fallback > 0
+        ? fallback
+        : null;
+  if (rate == null) return { symbol: "$", rate: 1 };
+  return { symbol: CURRENCY_SYMBOLS[dc] ?? dc, rate };
 });
 
 // ─── Bookmarks ──────────────────────────────────────────────────

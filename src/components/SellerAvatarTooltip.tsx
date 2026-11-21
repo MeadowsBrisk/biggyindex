@@ -169,7 +169,6 @@ export function SellerAvatarTooltip({
                 }
               >
                 {tooltipImgUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={tooltipImgUrl}
                     alt={sellerName}

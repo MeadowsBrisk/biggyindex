@@ -105,31 +105,6 @@ export function imageMimeType(url: string | undefined): string | undefined {
   return undefined;
 }
 
-/**
- * Build an array of optimised image URLs for a gallery.
- */
-export function getGalleryUrls(
-  primaryUrl: string | undefined,
-  primaryHash: string | undefined,
-  extraUrls: string[] | undefined,
-  extraHashes: string[] | undefined,
-  size: ImageSize = "full",
-): string[] {
-  const urls: string[] = [];
-  const primary = getImageUrl(primaryHash, primaryUrl, size);
-  if (primary) urls.push(primary);
-  const count = Math.max(extraUrls?.length ?? 0, extraHashes?.length ?? 0);
-  for (let i = 0; i < count; i++) {
-    const url = getImageUrl(
-      extraHashes?.[i] || undefined,
-      extraUrls?.[i] || undefined,
-      size,
-    );
-    if (url) urls.push(url);
-  }
-  return urls;
-}
-
 function imageFlag(
   value: 1 | 0 | boolean | null | undefined,
 ): boolean | undefined {
@@ -376,13 +351,6 @@ export function getItemImageUrl(
   const hash = hashUrl(rawUrl);
   const animated = !forceStatic && isAnimatedUrl(rawUrl);
   return getImageUrl(hash, rawUrl, size, animated);
-}
-
-/**
- * Check if a raw URL points to an animated image (GIF).
- */
-export function isAnimated(url: string | null | undefined): boolean {
-  return !!url && isAnimatedUrl(url);
 }
 
 /**

@@ -120,7 +120,6 @@ export function ItemDetailGallery({
                     item page's LCP preload — there is no manual one in
                     page.tsx). Demoting these attributes silently drops that
                     preload. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={staticSrc}
                   alt={alt}
@@ -154,7 +153,6 @@ export function ItemDetailGallery({
                       activeSlide === index && "ido-thumb--active",
                     )}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={src}
                       alt={`${alt} ${index + 1}`}

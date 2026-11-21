@@ -174,15 +174,6 @@
     }
   },
   "home": {
-    "heroTitle": "O Índice da Canábis",
-    "heroSubtitle": "Navegue {itemCount} produtos de {sellerCount} vendedores",
-    "whatsNew": "Novidades",
-    "recentlyAdded": "Adicionado recentemente",
-    "recentlyUpdated": "Atualizado recentemente",
-    "popular": "Popular",
-    "topSellers": "Melhores vendedores",
-    "communityReviews": "Avaliações da Comunidade",
-    "viewAll": "Ver tudo",
     "embassy": {
       "badge": "Precisas de ajuda?",
       "title": "Embaixada Little Biggy",
@@ -768,13 +759,6 @@
       }
     }
   },
-  "sort": {
-    "newest": "Mais recentes",
-    "priceAsc": "Preço: Baixo → Alto",
-    "priceDesc": "Preço: Alto → Baixo",
-    "rating": "Mais Bem Classificados",
-    "hot": "O mais quente"
-  },
   "item": {
     "from": "de",
     "perGram": "/g",
@@ -924,22 +908,6 @@
       "lastKnownPrice": "Último preço conhecido",
       "lastKnownShipping": "Último envio conhecido",
       "englishAvailable": "Este anúncio está disponível em inglês em biggyindex.com"
-    },
-    "legacyModal": {
-      "close": "Fechar",
-      "itemNotFound": "Item não encontrado.",
-      "by": "por",
-      "unavailable": "N/A",
-      "variants": "Variantes",
-      "attributes": "Atributos",
-      "reviewsCount": "{count, plural, one {1 avaliação} other {# avaliações}}",
-      "avgDelivery": "{days} dias de entrega média",
-      "shipping": "Envio",
-      "freeAvailable": "Disponível gratuitamente",
-      "firstSeen": "Primeiro visto: {date}",
-      "updated": "Atualizado: {date}",
-      "viewOnLittleBiggy": "Ver no LittleBiggy",
-      "fullPage": "Página completa"
     }
   },
   "seller": {

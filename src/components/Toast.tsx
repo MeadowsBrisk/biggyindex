@@ -41,11 +41,6 @@ export function useAddToast() {
   };
 }
 
-export function useDismissToast() {
-  const setToasts = useSetAtom(toastsAtom);
-  return (id: string) => setToasts((prev) => prev.filter((t) => t.id !== id));
-}
-
 function variantClasses(v: ToastVariant) {
   switch (v) {
     case "success":
