@@ -26,7 +26,7 @@ import type { Locale } from "./routing";
  * page just to satisfy one string is pure payload waste.
  *
  * The status surfaces are that case: <HeroStatusStrip> reads
- * `littleBiggyStatus.status.down` + `footer.statusLink`, and <StatusRelativeTime>
+ * `littleBiggyStatus.status.down` + `littleBiggyStatus.status.downCta`, and <StatusRelativeTime>
  * needs runtime ICU pluralisation of `littleBiggyStatus.status.lastChecked*`
  * (the count advances on the client, so it cannot be pre-resolved server-side).
  * Both reuse the existing copy rather than forking it into `home`.
@@ -47,7 +47,6 @@ export const CLIENT_NAMESPACES = [
   "errors.browse",
   "errors.global",
   "errors.item",
-  "footer.statusLink",
   "header",
   "home.communityReviewsSection",
   "home.embassy",

@@ -82,7 +82,7 @@
     "browseItems": "Αναζήτηση στοιχείων",
     "community": "Κοινότητα",
     "communityCopy": "Ενώστε τη συζήτηση. Μοιραστείτε εμπειρίες, κάντε ερωτήσεις ή ελέγξτε τη φήμη των πωλητών.",
-    "statusLink": "Κατάσταση Little Biggy",
+    "statusLink": "Είναι το Little Biggy εκτός λειτουργίας;",
     "pricesLink": "Cannabis prices",
     "submitSellerLink": "Υποβολή πωλητή",
     "about": "Σχετικά",
@@ -102,11 +102,12 @@
       "title": "Το littlebiggy.org δεν λειτουργεί — νέα διεύθυνση littlebiggy.live & ζωντανή κατάσταση",
       "description": "Το littlebiggy.org δεν φορτώνει πλέον — το Little Biggy μεταφέρθηκε στο littlebiggy.live. Ζωντανή κατάσταση με ιστορικό, η επίσημη διεύθυνση, βοήθεια σύνδεσης και τι να κάνετε σε διακοπή — ανανεώνεται συχνά."
     },
-    "heading": "Είναι το Little Biggy εκτός λειτουργίας;",
+    "heading": "Είναι το Little Biggy εκτός λειτουργίας; Ζωντανή κατάσταση littlebiggy",
     "intro": "Το Little Biggy μεταφέρθηκε από το littlebiggy.org στο littlebiggy.live. Μια ζωντανή εικόνα για το αν η νέα διεύθυνση είναι προσβάσιμη τώρα, με τακτική ανανέωση — μαζί με βοήθεια σύνδεσης και τι να κάνετε σε διακοπή.",
     "status": {
       "up": "Το Little Biggy λειτουργεί",
       "down": "Το Little Biggy φαίνεται εκτός λειτουργίας",
+      "downCta": "Κατάσταση Little Biggy",
       "unknown": "Η ζωντανή κατάσταση δεν είναι διαθέσιμη",
       "upDetail": "Ο δείκτης μας έφτασε στο littlebiggy.live στον πιο πρόσφατο έλεγχο.",
       "downDetail": "Ο πιο πρόσφατος έλεγχός μας δεν μπόρεσε να φτάσει στο littlebiggy.live. Οι διακοπές είναι συνήθως προσωρινές — ελέγξτε ξανά σε λίγα λεπτά.",

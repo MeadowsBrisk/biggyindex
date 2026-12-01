@@ -82,7 +82,7 @@
     "browseItems": "Navegar pelos itens",
     "community": "Comunidade",
     "communityCopy": "Junte-se à conversa. Partilhe experiências, faça perguntas ou verifique a reputação dos vendedores.",
-    "statusLink": "Estado do Little Biggy",
+    "statusLink": "O Little Biggy está em baixo?",
     "pricesLink": "Cannabis prices",
     "submitSellerLink": "Sugerir um vendedor",
     "about": "Sobre",
@@ -102,11 +102,12 @@
       "title": "littlebiggy.org está em baixo — novo endereço littlebiggy.live e estado ao vivo",
       "description": "O littlebiggy.org já não abre — o Little Biggy mudou-se para littlebiggy.live. Estado ao vivo com histórico, o endereço oficial, ajuda de início de sessão e o que fazer numa falha — atualizado a cada poucos minutos."
     },
-    "heading": "O Little Biggy está em baixo?",
+    "heading": "O Little Biggy está em baixo? Estado do littlebiggy ao vivo",
     "intro": "O Little Biggy mudou-se de littlebiggy.org para littlebiggy.live. Uma visão ao vivo de se o novo endereço está acessível agora, atualizada a cada poucos minutos — mais ajuda de início de sessão e o que fazer numa falha.",
     "status": {
       "up": "O Little Biggy está online",
       "down": "O Little Biggy parece estar em baixo",
+      "downCta": "Estado do Little Biggy",
       "unknown": "Estado ao vivo indisponível",
       "upDetail": "O nosso índice alcançou o littlebiggy.live na verificação mais recente.",
       "downDetail": "A nossa verificação mais recente não conseguiu alcançar o littlebiggy.live. As falhas costumam ser temporárias — volta daqui a alguns minutos.",

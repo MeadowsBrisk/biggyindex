@@ -82,7 +82,7 @@
     "browseItems": "Parcourez les articles",
     "community": "Communauté",
     "communityCopy": "Rejoignez la conversation. Partagez vos expériences, posez des questions ou vérifiez la réputation des vendeurs.",
-    "statusLink": "État de Little Biggy",
+    "statusLink": "Little Biggy est-il en panne ?",
     "pricesLink": "Cannabis prices",
     "submitSellerLink": "Proposer un vendeur",
     "about": "À propos",
@@ -102,11 +102,12 @@
       "title": "littlebiggy.org est hors ligne — nouvelle adresse littlebiggy.live & statut en direct",
       "description": "littlebiggy.org ne se charge plus — Little Biggy a déménagé sur littlebiggy.live. Un statut en direct avec historique, l'adresse officielle, une aide à la connexion et que faire en cas de panne — actualisé en continu."
     },
-    "heading": "Little Biggy est-il en panne ?",
+    "heading": "Little Biggy est-il en panne ? Statut de littlebiggy en direct",
     "intro": "Little Biggy a déménagé de littlebiggy.org vers littlebiggy.live. Un aperçu en direct indiquant si la nouvelle adresse est joignable, actualisé en continu — avec une aide à la connexion et que faire en cas de panne.",
     "status": {
       "up": "Little Biggy est en ligne",
       "down": "Little Biggy semble en panne",
+      "downCta": "État de Little Biggy",
       "unknown": "Statut en direct indisponible",
       "upDetail": "Notre index a atteint littlebiggy.live lors de la dernière vérification.",
       "downDetail": "Notre dernière vérification n'a pas pu joindre littlebiggy.live. Les pannes sont généralement temporaires — reviens dans quelques minutes.",

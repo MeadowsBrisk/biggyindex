@@ -35,7 +35,6 @@ interface StatusBlob {
 
 export function HeroStatusStrip() {
   const t = useTranslations("littleBiggyStatus.status");
-  const tFooter = useTranslations("footer");
   const [down, setDown] = useState(false);
 
   useEffect(() => {
@@ -60,7 +59,7 @@ export function HeroStatusStrip() {
   }, []);
 
   const label = t("down");
-  const cta = tFooter("statusLink");
+  const cta = t("downCta");
 
   // The live region is ALWAYS mounted (empty, zero-height) so the strip's
   // later appearance is announced. role="status" must live on the wrapper,

@@ -82,7 +82,7 @@
     "browseItems": "Prohlížení položek",
     "community": "Komunita",
     "communityCopy": "Připojte se k diskusi. Sdílejte zkušenosti, ptejte se na otázky nebo kontrolujte reputaci prodejců.",
-    "statusLink": "Stav Little Biggy",
+    "statusLink": "Je Little Biggy mimo provoz?",
     "pricesLink": "Cannabis prices",
     "submitSellerLink": "Navrhnout prodejce",
     "about": "O nás",
@@ -102,11 +102,12 @@
       "title": "littlebiggy.org nefunguje — nová adresa littlebiggy.live a živý stav",
       "description": "littlebiggy.org se už nenačítá — Little Biggy se přestěhoval na littlebiggy.live. Živý stav s historií, oficiální adresa, pomoc s přihlášením a co dělat při výpadku — pravidelně aktualizováno."
     },
-    "heading": "Je Little Biggy mimo provoz?",
+    "heading": "Je Little Biggy mimo provoz? Živý stav littlebiggy",
     "intro": "Little Biggy se přestěhoval z littlebiggy.org na littlebiggy.live. Živý pohled na to, zda je nová adresa právě dostupná, pravidelně aktualizovaný — plus pomoc s přihlášením a co dělat při výpadku.",
     "status": {
       "up": "Little Biggy funguje",
       "down": "Little Biggy je zřejmě mimo provoz",
+      "downCta": "Stav Little Biggy",
       "unknown": "Živý stav není k dispozici",
       "upDetail": "Náš index se při poslední kontrole na littlebiggy.live dostal.",
       "downDetail": "Naše poslední kontrola se na littlebiggy.live nedostala. Výpadky bývají dočasné — zkuste to za pár minut znovu.",

@@ -606,15 +606,15 @@ footer:
     cs-CZ: Připojte se k diskusi. Sdílejte zkušenosti, ptejte se na otázky nebo kontrolujte reputaci prodejců.
     pl-PL: Dołącz do rozmowy. Dziel się doświadczeniami, zadawaj pytania lub sprawdź reputację sprzedawców.
   statusLink:
-    en-GB: Little Biggy status
-    de-DE: Little-Biggy-Status
-    fr-FR: État de Little Biggy
-    pt-PT: Estado do Little Biggy
-    it-IT: Stato di Little Biggy
-    es-ES: Estado de Little Biggy
-    el-GR: Κατάσταση Little Biggy
-    cs-CZ: Stav Little Biggy
-    pl-PL: Status Little Biggy
+    en-GB: Is Little Biggy down?
+    de-DE: Ist Little Biggy down?
+    fr-FR: Little Biggy est-il en panne ?
+    pt-PT: O Little Biggy está em baixo?
+    it-IT: Little Biggy è offline?
+    es-ES: ¿Little Biggy está caído?
+    el-GR: Είναι το Little Biggy εκτός λειτουργίας;
+    cs-CZ: Je Little Biggy mimo provoz?
+    pl-PL: Czy Little Biggy nie działa?
   pricesLink: Cannabis prices
   submitSellerLink:
     en-GB: "Submit a seller"
@@ -744,15 +744,15 @@ littleBiggyStatus:
       cs-CZ: "littlebiggy.org se už nenačítá — Little Biggy se přestěhoval na littlebiggy.live. Živý stav s historií, oficiální adresa, pomoc s přihlášením a co dělat při výpadku — pravidelně aktualizováno."
       pl-PL: "littlebiggy.org już się nie wczytuje — Little Biggy przeniósł się na littlebiggy.live. Status na żywo z historią, oficjalny adres, pomoc przy logowaniu i co robić podczas awarii — odświeżane co kilka minut."
   heading:
-    en-GB: Is Little Biggy down?
-    de-DE: Ist Little Biggy down?
-    fr-FR: Little Biggy est-il en panne ?
-    pt-PT: O Little Biggy está em baixo?
-    it-IT: Little Biggy è offline?
-    es-ES: ¿Little Biggy está caído?
-    el-GR: Είναι το Little Biggy εκτός λειτουργίας;
-    cs-CZ: Je Little Biggy mimo provoz?
-    pl-PL: Czy Little Biggy nie działa?
+    en-GB: Is Little Biggy down? Live littlebiggy status
+    de-DE: Ist Little Biggy down? Live-Status von littlebiggy
+    fr-FR: Little Biggy est-il en panne ? Statut de littlebiggy en direct
+    pt-PT: O Little Biggy está em baixo? Estado do littlebiggy ao vivo
+    it-IT: Little Biggy è offline? Stato di littlebiggy in tempo reale
+    es-ES: ¿Little Biggy está caído? Estado de littlebiggy en vivo
+    el-GR: Είναι το Little Biggy εκτός λειτουργίας; Ζωντανή κατάσταση littlebiggy
+    cs-CZ: Je Little Biggy mimo provoz? Živý stav littlebiggy
+    pl-PL: Czy Little Biggy nie działa? Status littlebiggy na żywo
   intro:
     en-GB: Little Biggy has moved from littlebiggy.org to littlebiggy.live. A live look at whether the new address is reachable right now, refreshed every few minutes — plus login help and what to do during an outage.
     de-DE: Little Biggy ist von littlebiggy.org auf littlebiggy.live umgezogen. Ein Live-Blick darauf, ob die neue Adresse gerade erreichbar ist, alle paar Minuten aktualisiert — dazu Login-Hilfe und Tipps bei Ausfällen.
@@ -784,6 +784,16 @@ littleBiggyStatus:
       el-GR: Το Little Biggy φαίνεται εκτός λειτουργίας
       cs-CZ: Little Biggy je zřejmě mimo provoz
       pl-PL: Little Biggy wygląda na niedostępny
+    downCta:
+      en-GB: Little Biggy status
+      de-DE: Little-Biggy-Status
+      fr-FR: État de Little Biggy
+      pt-PT: Estado do Little Biggy
+      it-IT: Stato di Little Biggy
+      es-ES: Estado de Little Biggy
+      el-GR: Κατάσταση Little Biggy
+      cs-CZ: Stav Little Biggy
+      pl-PL: Status Little Biggy
     unknown:
       en-GB: Live status unavailable
       de-DE: Live-Status nicht verfügbar
