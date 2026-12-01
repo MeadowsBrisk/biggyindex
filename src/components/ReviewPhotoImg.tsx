@@ -15,8 +15,8 @@
  * back to initials), this renders:
  *
  *   1. the optimised CDN variant, then on error
- *   2. the ORIGINAL raw LB URL (the stored string — not the normalised
- *      `i.littlebiggy.org` fiction, which may not resolve), then on error
+ *   2. the raw LB URL with its host mapped to the live image host (the hash
+ *      key host is not fetchable), then on error
  *   3. whatever the parent decides via `onDead` (typically prune/unmount;
  *      left unhandled the element keeps the browser's broken state, exactly
  *      like the pre-mirror hotlinking behaviour).
@@ -32,6 +32,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { getReviewPhotoUrl } from "@/lib/images";
+import { normalizeLittleBiggyUrl } from "@/lib/tracking/littlebiggy";
 
 interface ReviewPhotoImgProps
   extends Omit<
@@ -63,7 +64,8 @@ export function ReviewPhotoImg({
   const stage = state.for === rawUrl ? state.stage : "cdn";
 
   const cdnUrl = getReviewPhotoUrl(rawUrl);
-  const src = stage === "cdn" && cdnUrl ? cdnUrl : rawUrl;
+  const src =
+    stage === "cdn" && cdnUrl ? cdnUrl : normalizeLittleBiggyUrl(rawUrl);
 
   const handleError = useCallback(() => {
     if (stage === "cdn" && cdnUrl) {

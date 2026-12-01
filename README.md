@@ -1,7 +1,7 @@
 # BiggyIndex
 
 **[biggyindex.com](https://biggyindex.com)** — an independent, open-source index for
-[Little Biggy](https://littlebiggy.org). BiggyIndex crawls the marketplace, categorises
+[Little Biggy](https://littlebiggy.live). BiggyIndex crawls the marketplace, categorises
 every listing, tracks prices, reviews and seller history over time, and serves it all as a
 fast, filterable catalogue across eleven European market editions.
 
@@ -12,7 +12,7 @@ read the source, build it, compare.
 > **Not the marketplace.** BiggyIndex indexes Little Biggy; it doesn't sell anything,
 > process payments, or handle accounts. Always verify you are on the real Little Biggy
 > via the official links surfaced throughout this site:
-> **littlebiggy.org** · **littlebiggy.org/4791812** (canon borg, announcements & PGP) ·
+> **littlebiggy.live** · **littlebiggy.live/4791812** (canon borg, announcements & PGP) ·
 > **littlebiggy.zone** (verified mirrors & onion).
 
 ## What the site does

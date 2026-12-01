@@ -8,6 +8,7 @@ import { ReviewPhotoImg } from "@/components/ReviewPhotoImg";
 import { SellerAvatarTooltip } from "@/components/SellerAvatarTooltip";
 import { MaskIcon, StarRating } from "@/components/StarRating";
 import { getReviewPhotoUrl, getSellerImageUrl } from "@/lib/images";
+import { normalizeLittleBiggyUrl } from "@/lib/tracking/littlebiggy";
 import { expandedRefNumAtom, sellerModalIdAtom } from "@/store/atoms";
 
 const ImageZoomPreview = lazy(() => import("@/components/ImageZoomPreview"));
@@ -155,7 +156,9 @@ function ReviewRow({ review, now }: { review: ReviewCardData; now: number }) {
   const zoomImages = useMemo(
     () =>
       (review.images ?? []).map((rawUrl) =>
-        cdnLoaded.has(rawUrl) ? (getReviewPhotoUrl(rawUrl) ?? rawUrl) : rawUrl,
+        cdnLoaded.has(rawUrl)
+          ? (getReviewPhotoUrl(rawUrl) ?? normalizeLittleBiggyUrl(rawUrl))
+          : normalizeLittleBiggyUrl(rawUrl),
       ),
     [review.images, cdnLoaded],
   );

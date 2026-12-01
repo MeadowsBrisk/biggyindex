@@ -99,17 +99,17 @@
       "button": "Připojit se ke kanálu na Telegramu"
     },
     "meta": {
-      "title": "littlebiggy.org — Je mimo provoz? Skutečná adresa a živý stav",
-      "description": "Funguje littlebiggy.org právě teď? Živý stav s historií, oficiální adresa, pomoc s přihlášením a co dělat při výpadku — pravidelně aktualizováno."
+      "title": "littlebiggy.org nefunguje — nová adresa littlebiggy.live a živý stav",
+      "description": "littlebiggy.org se už nenačítá — Little Biggy se přestěhoval na littlebiggy.live. Živý stav s historií, oficiální adresa, pomoc s přihlášením a co dělat při výpadku — pravidelně aktualizováno."
     },
     "heading": "Je Little Biggy mimo provoz?",
-    "intro": "Živý pohled na to, zda je littlebiggy.org právě dostupný, pravidelně aktualizovaný — plus oficiální adresa, pomoc s přihlášením a co dělat při výpadku.",
+    "intro": "Little Biggy se přestěhoval z littlebiggy.org na littlebiggy.live. Živý pohled na to, zda je nová adresa právě dostupná, pravidelně aktualizovaný — plus pomoc s přihlášením a co dělat při výpadku.",
     "status": {
       "up": "Little Biggy funguje",
       "down": "Little Biggy je zřejmě mimo provoz",
       "unknown": "Živý stav není k dispozici",
-      "upDetail": "Náš index se při poslední kontrole na littlebiggy.org dostal.",
-      "downDetail": "Naše poslední kontrola se na littlebiggy.org nedostala. Výpadky bývají dočasné — zkuste to za pár minut znovu.",
+      "upDetail": "Náš index se při poslední kontrole na littlebiggy.live dostal.",
+      "downDetail": "Naše poslední kontrola se na littlebiggy.live nedostala. Výpadky bývají dočasné — zkuste to za pár minut znovu.",
       "unknownDetail": "Živá data o stavu se nyní nepodařilo načíst. Little Biggy může být stále dostupný — vyzkoušejte oficiální adresu níže.",
       "lastCheckedJustNow": "Zkontrolováno právě teď",
       "lastCheckedMinutes": "{count, plural, one {Zkontrolováno před 1 minutou} few {Zkontrolováno před # minutami} other {Zkontrolováno před # minutami}}",
@@ -144,17 +144,17 @@
     },
     "addresses": {
       "heading": "Která adresa je skutečný Little Biggy?",
-      "body": "Tržiště najdete na littlebiggy.org — to je jediná oficiální adresa. Ověřené zrcadlové domény jsou uvedené na littlebiggy.zone. Weby na littlebiggy.net, littlebiggy.com nebo s podobným zápisem tržiště nejsou a mohou to být phishingové klony.",
-      "tip": "Uložte si littlebiggy.org do záložek, nebo se při pochybnostech podívejte na tuto stránku."
+      "body": "Tržiště nyní najdete na littlebiggy.live — to je jediná oficiální adresa. Předchozí adresy littlebiggy.org a littlebiggy.net už nefungují. Ověřené zrcadlové domény jsou uvedené na littlebiggy.zone. Weby na littlebiggy.com nebo s podobným zápisem tržiště nejsou a mohou to být phishingové klony.",
+      "tip": "Uložte si littlebiggy.live do záložek, nebo se při pochybnostech podívejte na tuto stránku."
     },
     "sections": {
       "isDown": {
         "heading": "Je Little Biggy mimo provoz?",
-        "body": "Ukazatel výše odráží naši poslední automatickou kontrolu littlebiggy.org. Little Biggy má občasné výpadky a údržbu, takže červený stav obvykle netrvá dlouho. Pokud ukazuje mimo provoz, počkejte pár minut a načtěte znovu — tato stránka se aktualizuje sama."
+        "body": "Ukazatel výše odráží naši poslední automatickou kontrolu littlebiggy.live. Little Biggy má občasné výpadky a údržbu, takže červený stav obvykle netrvá dlouho. Pokud ukazuje mimo provoz, počkejte pár minut a načtěte znovu — tato stránka se aktualizuje sama."
       },
       "address": {
         "heading": "Oficiální adresa",
-        "body": "littlebiggy.org je adresa, kterou náš index sleduje. Buďte opatrní u podobných domén a výsledků hledání s jinými koncovkami — uložte si littlebiggy.org do záložek, ať se vždy dostanete na web, který sledujeme."
+        "body": "littlebiggy.live je adresa, kterou náš index sleduje. Nahradila adresu littlebiggy.org, která se už nenačítá. Buďte opatrní u podobných domén a výsledků hledání s jinými koncovkami — uložte si littlebiggy.live do záložek, ať se vždy dostanete na web, který sledujeme."
       },
       "login": {
         "heading": "Problémy s přihlášením do Little Biggy",
@@ -360,7 +360,7 @@
           },
           "realSite": {
             "q": "Jak poznám, že jsem na skutečném Little Biggy?",
-            "a": "Existují phishingové klony Little Biggy, takže se vyplatí ověřit. Níže uvedené stránky jsou vlastní kanonické zdroje Little Biggy — canon borg zveřejňuje oznámení a PGP klíče a stránka federation uvádí ověřené zrcadlové domény a onion adresu pro případ, že hlavní web není dostupný. Přidejte si littlebiggy.org do záložek místo spoléhání na výsledky vyhledávání s jinými koncovkami."
+            "a": "Existují phishingové klony Little Biggy, takže se vyplatí ověřit. Níže uvedené stránky jsou vlastní kanonické zdroje Little Biggy — canon borg zveřejňuje oznámení a PGP klíče a stránka federation uvádí ověřené zrcadlové domény a onion adresu pro případ, že hlavní web není dostupný. Přidejte si littlebiggy.live do záložek místo spoléhání na výsledky vyhledávání s jinými koncovkami."
           },
           "dataSource": {
             "q": "Odkud data pocházejí?",

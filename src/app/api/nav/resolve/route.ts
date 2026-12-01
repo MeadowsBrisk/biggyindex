@@ -1,10 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { ALL_MARKETS, isHostBasedEnv } from "@/lib/market/market";
 import { writeR2JSON } from "@/lib/r2-server";
+import {
+  isLittleBiggyUrl,
+  normalizeLittleBiggyUrl,
+} from "@/lib/tracking/littlebiggy";
 import type { OutboundEvent } from "@/lib/tracking/outbound";
 
 const MAX_BODY_CHARS = 2048;
-const LB_URL_RE = /^https?:\/\/(www\.)?littlebiggy\.(org|net)\//;
 
 function field(value: unknown, max: number): string | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
@@ -48,8 +51,9 @@ export async function POST(request: NextRequest) {
     const body = JSON.parse(raw) as Record<string, unknown>;
 
     const id = field(body.id, 64);
-    const url = field(body.url, 300);
-    if (!id || !url || !LB_URL_RE.test(url)) {
+    const rawUrl = field(body.url, 300);
+    const url = rawUrl ? normalizeLittleBiggyUrl(rawUrl) : undefined;
+    if (!id || !url || !isLittleBiggyUrl(url)) {
       return new NextResponse(null, { status: 204 });
     }
 

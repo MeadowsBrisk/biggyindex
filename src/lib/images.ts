@@ -7,14 +7,14 @@ import type { Item } from "@/lib/types";
  * produce identical output for the same input, so any change has to ship to
  * both at once.
  *
- * Normalizing collapses the rotating LittleBiggy subdomains
- * (i2/i3/i4.littlebiggy.org or .net) and strips query/fragment; without it a
- * subdomain rotation orphans every optimized image.
+ * Normalizing collapses the rotating LittleBiggy image subdomains and TLDs
+ * into one fixed hash-key host (not a fetchable URL) and strips
+ * query/fragment; without it a host rotation orphans every optimized image.
  */
 export function normalizeImageUrl(url: string): string {
   if (!url) return url;
   let out = url.replace(
-    /^(https?:\/\/)i\d*\.littlebiggy\.(?:org|net)/i,
+    /^(https?:\/\/)i\d*\.littlebiggy\.[a-z]+/i,
     "$1i.littlebiggy.org",
   );
   const q = out.indexOf("?");

@@ -1,7 +1,7 @@
 /**
  * /littlebiggy-status — "Is Little Biggy down?" live status + access guide.
  *
- * SEO target: navigational + status queries (littlebiggy.org, little biggy
+ * SEO target: navigational + status queries (littlebiggy address, little biggy
  * login, littlebiggy down, is little biggy legit). Fully SSR'd and cached
  * under the short `status` profile (revalidate 5m) so the live indicator
  * stays honest.
@@ -27,6 +27,10 @@ import { loadLittleBiggyStatus } from "@/lib/data";
 import { localeToMarket } from "@/lib/market/market";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { buildUptimeWindow } from "@/lib/status-window";
+import {
+  LITTLEBIGGY_DOMAIN,
+  LITTLEBIGGY_ORIGIN,
+} from "@/lib/tracking/littlebiggy";
 
 export async function generateMetadata({
   params,
@@ -211,8 +215,8 @@ export default async function LittleBiggyStatusPage({
             className="mt-4"
           />
 
-          {/* Real-address block: domain-guess searches (littlebiggy.net,
-              .com, typos) need the literal answer on-page. */}
+          {/* Real-address block: domain-guess searches (old TLDs, .com,
+              typos) need the literal answer on-page. */}
           <section className="mt-12">
             <h2 className="text-lg font-semibold text-foreground mb-2">
               {t("addresses.heading")}
@@ -240,12 +244,12 @@ export default async function LittleBiggyStatusPage({
                 </p>
                 {key === "address" && (
                   <a
-                    href="https://littlebiggy.org"
+                    href={LITTLEBIGGY_ORIGIN}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
-                    littlebiggy.org
+                    {LITTLEBIGGY_DOMAIN}
                     <ExternalLink size={13} />
                   </a>
                 )}

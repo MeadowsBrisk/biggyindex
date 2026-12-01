@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
+import { littleBiggyUrl } from "@/lib/tracking/littlebiggy";
 
 const SUBMIT_API = process.env.NEXT_PUBLIC_SUGGESTIONS_API ?? "";
 const NOTE_MAX = 300;
@@ -115,7 +116,7 @@ export function SubmitSellerForm() {
           inputMode="url"
           value={link}
           autoComplete="off"
-          placeholder="https://littlebiggy.org/viewSubject/p/12345"
+          placeholder={littleBiggyUrl("/viewSubject/p/12345")}
           aria-describedby={`${id}-link-hint`}
           onChange={(event) => setLink(event.target.value)}
           className={inputClass}

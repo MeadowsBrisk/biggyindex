@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
-import { type ArchivedDetailBlob, loadArchivedDetail } from "@/lib/data";
+import {
+  type ArchivedDetailBlob,
+  loadArchivedDetail,
+  loadMergedDetail,
+} from "@/lib/data";
 import { ALL_MARKETS, getMarketFromHost } from "@/lib/market/market";
-import { R2Keys, readR2JSON } from "@/lib/r2";
 import type { MergedDetailBlob } from "@/lib/types";
 
 /**
@@ -36,7 +39,7 @@ export async function GET(
   let live: MergedDetailBlob | null;
   let archived: ArchivedDetailBlob | null;
   try {
-    live = await readR2JSON<MergedDetailBlob>(R2Keys.mergedDetail(mkt, ref));
+    live = await loadMergedDetail(ref, mkt);
     archived = live ? null : await loadArchivedDetail(ref, mkt);
   } catch {
     // Transient R2 failure — never cache it as a 404.

@@ -32,7 +32,7 @@ interface OutboundLinkProps
  * sendBeacon tracking event to `/api/nav/resolve` on click.
  *
  * Drop-in replacement for any external `<a>` tag pointing to
- * a seller product page on littlebiggy.net.
+ * a seller product page on Little Biggy.
  */
 export function OutboundLink({
   href,
@@ -46,9 +46,6 @@ export function OutboundLink({
   onClick,
   ...rest
 }: OutboundLinkProps) {
-  // Defensive rewrite: any stray littlebiggy.net links in legacy R2 data
-  // should resolve to littlebiggy.org (the canonical domain). R2 aggregates
-  // are patched too, but this keeps the frontend safe in case anything slips through.
   const normalizedHref = normalizeLittleBiggyUrl(href);
 
   const outboundEvent = useMemo(

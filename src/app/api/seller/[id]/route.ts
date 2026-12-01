@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { R2Keys, readR2JSON } from "@/lib/r2";
+import { loadSellerDetail } from "@/lib/data";
 
 /**
  * Proxy for seller detail from R2.
@@ -30,7 +30,7 @@ export async function GET(
 
   let detail: unknown;
   try {
-    detail = await readR2JSON(R2Keys.sellerDetail(id));
+    detail = await loadSellerDetail(id);
   } catch {
     // Transient R2 failure — never cache it as a 404.
     return NextResponse.json(

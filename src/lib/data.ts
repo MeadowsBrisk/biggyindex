@@ -8,6 +8,7 @@ import {
   EMPTY_REVIEW_STAMPS,
   type SellerReviewStamps,
 } from "./seller-activity";
+import { normalizeLittleBiggyUrl } from "./tracking/littlebiggy";
 import type {
   HomeFeed,
   Item,
@@ -112,10 +113,7 @@ function stripBrowseFields(items: Item[], market: string): Item[] {
       // Identical means untranslated — no reason to ship it twice.
       if (item.nEn && item.nEn === item.n) delete item.nEn;
     }
-    // Normalize legacy .net share links to the canonical .org domain.
-    if (item.sl && item.sl.includes("littlebiggy.net")) {
-      item.sl = item.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
-    }
+    if (item.sl) item.sl = normalizeLittleBiggyUrl(item.sl);
     // `lur` is deliberately kept: ItemCard uses it for the hover title and to
     // decide whether to show "Updated X ago". Costs only a few KB.
   }
@@ -272,14 +270,9 @@ export async function loadSellerDetail(
   const detail = await readR2JSON<SellerDetail>(R2Keys.sellerDetail(id));
   if (!detail) return null;
 
-  if (detail.share?.includes("littlebiggy.net")) {
-    detail.share = detail.share.replace(/littlebiggy\.net/g, "littlebiggy.org");
-  }
-  if (detail.sellerUrl?.includes("littlebiggy.net")) {
-    detail.sellerUrl = detail.sellerUrl.replace(
-      /littlebiggy\.net/g,
-      "littlebiggy.org",
-    );
+  if (detail.share) detail.share = normalizeLittleBiggyUrl(detail.share);
+  if (detail.sellerUrl) {
+    detail.sellerUrl = normalizeLittleBiggyUrl(detail.sellerUrl);
   }
 
   return detail;
@@ -309,10 +302,7 @@ export async function loadItemByRef(
   const item = await readR2JSON<Item>(R2Keys.itemDetail(ref));
   if (!item) return null;
 
-  // Normalize legacy .net share link to .org.
-  if (item.sl && item.sl.includes("littlebiggy.net")) {
-    item.sl = item.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
-  }
+  if (item.sl) item.sl = normalizeLittleBiggyUrl(item.sl);
 
   // Merge market shipping if available
   const ship = await readR2JSON<{
@@ -346,9 +336,7 @@ export async function loadMergedDetail(
   const merged = await readR2JSON<MergedDetailBlob>(
     R2Keys.mergedDetail(market, ref),
   );
-  if (merged?.sl?.includes("littlebiggy.net")) {
-    merged.sl = merged.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
-  }
+  if (merged?.sl) merged.sl = normalizeLittleBiggyUrl(merged.sl);
   return merged;
 }
 
@@ -470,10 +458,7 @@ export async function loadArchivedDetail(
   );
   if (!blob) return null;
 
-  // Normalize legacy .net share link to .org (matches loadMergedDetail).
-  if (blob.sl?.includes("littlebiggy.net")) {
-    blob.sl = blob.sl.replace(/littlebiggy\.net/g, "littlebiggy.org");
-  }
+  if (blob.sl) blob.sl = normalizeLittleBiggyUrl(blob.sl);
 
   // Snapshots predating the arc stamp fall back to the manifest's archivedAt
   // so consumers always get a delist date.

@@ -19,6 +19,11 @@ import {
   type ShieldCheck,
   Store,
 } from "lucide-react";
+import {
+  LITTLEBIGGY_DOMAIN,
+  LITTLEBIGGY_ORIGIN,
+  littleBiggyUrl,
+} from "@/lib/tracking/littlebiggy";
 
 export interface VerifyLink {
   /** Stable key + i18n key stem (namespace `header.verify`). */
@@ -40,8 +45,8 @@ export interface VerifyLink {
 export const VERIFY_LINKS: readonly VerifyLink[] = [
   {
     key: "canonBorg",
-    href: "https://littlebiggy.org/4791812",
-    display: "littlebiggy.org/4791812",
+    href: littleBiggyUrl("/4791812"),
+    display: `${LITTLEBIGGY_DOMAIN}/4791812`,
     external: true,
     Icon: Megaphone,
   },
@@ -54,8 +59,8 @@ export const VERIFY_LINKS: readonly VerifyLink[] = [
   },
   {
     key: "littlebiggy",
-    href: "https://littlebiggy.org",
-    display: "littlebiggy.org",
+    href: LITTLEBIGGY_ORIGIN,
+    display: LITTLEBIGGY_DOMAIN,
     external: true,
     Icon: Store,
   },

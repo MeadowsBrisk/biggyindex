@@ -16,6 +16,7 @@ import { MaskIcon } from "@/components/StarRating";
 import { cx } from "@/lib/cn";
 import { decodeEntities } from "@/lib/format";
 import { getReviewPhotoUrl } from "@/lib/images";
+import { normalizeLittleBiggyUrl } from "@/lib/tracking/littlebiggy";
 
 const ImageZoomPreview = lazy(() => import("@/components/ImageZoomPreview"));
 
@@ -164,7 +165,9 @@ export function ReviewCard({
   const zoomImages = useMemo(
     () =>
       imageUrls.map((rawUrl) =>
-        cdnLoaded.has(rawUrl) ? (getReviewPhotoUrl(rawUrl) ?? rawUrl) : rawUrl,
+        cdnLoaded.has(rawUrl)
+          ? (getReviewPhotoUrl(rawUrl) ?? normalizeLittleBiggyUrl(rawUrl))
+          : normalizeLittleBiggyUrl(rawUrl),
       ),
     [imageUrls, cdnLoaded],
   );

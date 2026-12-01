@@ -32,7 +32,10 @@ import { useLBGuideGate } from "@/hooks/useLBGuideGate";
 import { cx } from "@/lib/cn";
 import { decodeEntities } from "@/lib/format";
 import { getReviewPhotoUrl, getSellerImageUrl } from "@/lib/images";
-import { getLittleBiggyItemUrl } from "@/lib/tracking/littlebiggy";
+import {
+  getLittleBiggyItemUrl,
+  normalizeLittleBiggyUrl,
+} from "@/lib/tracking/littlebiggy";
 import {
   expandedRefNumAtom,
   focusReviewIdAtom,
@@ -157,7 +160,9 @@ export function PhotoReviewModal() {
   const zoomImages = useMemo(
     () =>
       images.map((rawUrl) =>
-        cdnLoaded.has(rawUrl) ? (getReviewPhotoUrl(rawUrl) ?? rawUrl) : rawUrl,
+        cdnLoaded.has(rawUrl)
+          ? (getReviewPhotoUrl(rawUrl) ?? normalizeLittleBiggyUrl(rawUrl))
+          : normalizeLittleBiggyUrl(rawUrl),
       ),
     [images, cdnLoaded],
   );

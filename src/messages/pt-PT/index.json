@@ -99,17 +99,17 @@
       "button": "Aderir ao canal do Telegram"
     },
     "meta": {
-      "title": "littlebiggy.org — Está em baixo? Endereço real e estado ao vivo",
-      "description": "O littlebiggy.org está online ou em baixo? Estado ao vivo com histórico, o endereço oficial, ajuda de início de sessão e o que fazer numa falha — atualizado a cada minutos."
+      "title": "littlebiggy.org está em baixo — novo endereço littlebiggy.live e estado ao vivo",
+      "description": "O littlebiggy.org já não abre — o Little Biggy mudou-se para littlebiggy.live. Estado ao vivo com histórico, o endereço oficial, ajuda de início de sessão e o que fazer numa falha — atualizado a cada poucos minutos."
     },
     "heading": "O Little Biggy está em baixo?",
-    "intro": "Uma visão ao vivo de se o littlebiggy.org está acessível agora, atualizada a cada minutos — mais o endereço oficial, ajuda de início de sessão e o que fazer numa falha.",
+    "intro": "O Little Biggy mudou-se de littlebiggy.org para littlebiggy.live. Uma visão ao vivo de se o novo endereço está acessível agora, atualizada a cada poucos minutos — mais ajuda de início de sessão e o que fazer numa falha.",
     "status": {
       "up": "O Little Biggy está online",
       "down": "O Little Biggy parece estar em baixo",
       "unknown": "Estado ao vivo indisponível",
-      "upDetail": "O nosso índice alcançou o littlebiggy.org na verificação mais recente.",
-      "downDetail": "A nossa verificação mais recente não conseguiu alcançar o littlebiggy.org. As falhas costumam ser temporárias — volta daqui a alguns minutos.",
+      "upDetail": "O nosso índice alcançou o littlebiggy.live na verificação mais recente.",
+      "downDetail": "A nossa verificação mais recente não conseguiu alcançar o littlebiggy.live. As falhas costumam ser temporárias — volta daqui a alguns minutos.",
       "unknownDetail": "Não conseguimos carregar os dados de estado ao vivo. O Little Biggy pode continuar acessível — experimenta o endereço oficial abaixo.",
       "lastCheckedJustNow": "Verificado agora mesmo",
       "lastCheckedMinutes": "{count, plural, one {Verificado há 1 minuto} other {Verificado há # minutos}}",
@@ -144,17 +144,17 @@
     },
     "addresses": {
       "heading": "Qual é o endereço verdadeiro do Little Biggy?",
-      "body": "O marketplace fica em littlebiggy.org — é o único endereço oficial. Os domínios espelho verificados estão listados em littlebiggy.zone. Sites em littlebiggy.net, littlebiggy.com ou com grafias semelhantes não são o marketplace e podem ser clones de phishing.",
-      "tip": "Guarda littlebiggy.org nos favoritos, ou consulta esta página sempre que tiveres dúvidas."
+      "body": "O marketplace fica agora em littlebiggy.live — é o único endereço oficial. Os endereços anteriores, littlebiggy.org e littlebiggy.net, já não funcionam. Os domínios espelho verificados estão listados em littlebiggy.zone. Sites em littlebiggy.com ou com grafias semelhantes não são o marketplace e podem ser clones de phishing.",
+      "tip": "Guarda littlebiggy.live nos favoritos, ou consulta esta página sempre que tiveres dúvidas."
     },
     "sections": {
       "isDown": {
         "heading": "O Little Biggy está em baixo?",
-        "body": "O indicador acima reflete a nossa última verificação automática do littlebiggy.org. O Little Biggy tem falhas e janelas de manutenção ocasionais, por isso um estado vermelho costuma ser breve. Se aparecer em baixo, espera alguns minutos e recarrega — esta página atualiza-se sozinha."
+        "body": "O indicador acima reflete a nossa última verificação automática do littlebiggy.live. O Little Biggy tem falhas e janelas de manutenção ocasionais, por isso um estado vermelho costuma ser breve. Se aparecer em baixo, espera alguns minutos e recarrega — esta página atualiza-se sozinha."
       },
       "address": {
         "heading": "O endereço oficial",
-        "body": "littlebiggy.org é o endereço que o nosso índice acompanha. Tem cuidado com domínios parecidos e resultados de pesquisa com outras extensões — guarda littlebiggy.org nos favoritos para chegares sempre ao site que monitorizamos."
+        "body": "littlebiggy.live é o endereço que o nosso índice acompanha. Substituiu o littlebiggy.org, que já não abre. Tem cuidado com domínios parecidos e resultados de pesquisa com outras extensões — guarda littlebiggy.live nos favoritos para chegares sempre ao site que monitorizamos."
       },
       "login": {
         "heading": "Problemas de início de sessão no Little Biggy",
@@ -360,7 +360,7 @@
           },
           "realSite": {
             "q": "Como sei que estou no Little Biggy verdadeiro?",
-            "a": "Existem clones de phishing do Little Biggy, por isso vale a pena verificar. As páginas abaixo são as fontes canónicas do próprio Little Biggy — o canon borg publica anúncios e chaves PGP, e a página federation lista os domínios espelho verificados e o endereço onion a usar se o site principal estiver inacessível. Guarda littlebiggy.org nos favoritos em vez de confiares em resultados de pesquisa noutras extensões."
+            "a": "Existem clones de phishing do Little Biggy, por isso vale a pena verificar. As páginas abaixo são as fontes canónicas do próprio Little Biggy — o canon borg publica anúncios e chaves PGP, e a página federation lista os domínios espelho verificados e o endereço onion a usar se o site principal estiver inacessível. Guarda littlebiggy.live nos favoritos em vez de confiares em resultados de pesquisa noutras extensões."
           },
           "dataSource": {
             "q": "De onde vêm os dados?",

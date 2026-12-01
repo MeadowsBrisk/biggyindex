@@ -99,17 +99,17 @@
       "button": "Join the Telegram channel"
     },
     "meta": {
-      "title": "littlebiggy.org — Is It Down? Real Address & Live Status",
-      "description": "Is littlebiggy.org up or down right now? A live status check with uptime history, the official address, login help and what to do during an outage — refreshed every few minutes."
+      "title": "littlebiggy.org Is Down — New Address littlebiggy.live & Live Status",
+      "description": "littlebiggy.org no longer loads — Little Biggy has moved to littlebiggy.live. A live status check with uptime history, the official address, login help and what to do during an outage — refreshed every few minutes."
     },
     "heading": "Is Little Biggy down?",
-    "intro": "A live look at whether littlebiggy.org is reachable right now, refreshed every few minutes — plus the official address, login help and what to do during an outage.",
+    "intro": "Little Biggy has moved from littlebiggy.org to littlebiggy.live. A live look at whether the new address is reachable right now, refreshed every few minutes — plus login help and what to do during an outage.",
     "status": {
       "up": "Little Biggy is up",
       "down": "Little Biggy looks down",
       "unknown": "Live status unavailable",
-      "upDetail": "Our index reached littlebiggy.org on the most recent check.",
-      "downDetail": "Our most recent check couldn't reach littlebiggy.org. Outages are usually temporary — check back in a few minutes.",
+      "upDetail": "Our index reached littlebiggy.live on the most recent check.",
+      "downDetail": "Our most recent check couldn't reach littlebiggy.live. Outages are usually temporary — check back in a few minutes.",
       "unknownDetail": "We couldn't load live status data right now. Little Biggy may still be reachable — try the official address below.",
       "lastCheckedJustNow": "Last checked just now",
       "lastCheckedMinutes": "{count, plural, one {Last checked 1 minute ago} other {Last checked # minutes ago}}",
@@ -144,17 +144,17 @@
     },
     "addresses": {
       "heading": "Which address is the real Little Biggy?",
-      "body": "The marketplace lives at littlebiggy.org — that is the only official address. Verified mirror domains are listed at littlebiggy.zone. Sites at littlebiggy.net, littlebiggy.com or similar spellings are not the marketplace and may be phishing clones.",
-      "tip": "Bookmark littlebiggy.org, or check this page whenever you are unsure."
+      "body": "The marketplace now lives at littlebiggy.live — that is the only official address. The previous addresses, littlebiggy.org and littlebiggy.net, no longer work. Verified mirror domains are listed at littlebiggy.zone. Sites at littlebiggy.com or similar spellings are not the marketplace and may be phishing clones.",
+      "tip": "Bookmark littlebiggy.live, or check this page whenever you are unsure."
     },
     "sections": {
       "isDown": {
         "heading": "Is Little Biggy down?",
-        "body": "The indicator above reflects our latest automated check of littlebiggy.org. Little Biggy has occasional outages and maintenance windows, so a red status is usually short-lived. If it shows down, wait a few minutes and reload — this page refreshes on its own."
+        "body": "The indicator above reflects our latest automated check of littlebiggy.live. Little Biggy has occasional outages and maintenance windows, so a red status is usually short-lived. If it shows down, wait a few minutes and reload — this page refreshes on its own."
       },
       "address": {
         "heading": "The official address",
-        "body": "littlebiggy.org is the address our index tracks. Be cautious with lookalike domains and search results on other extensions — bookmark littlebiggy.org so you always land on the site we monitor."
+        "body": "littlebiggy.live is the address our index tracks. It replaced littlebiggy.org, which no longer loads. Be cautious with lookalike domains and search results on other extensions — bookmark littlebiggy.live so you always land on the site we monitor."
       },
       "login": {
         "heading": "Little Biggy login problems",
@@ -360,7 +360,7 @@
           },
           "realSite": {
             "q": "How do I know I'm on the real Little Biggy?",
-            "a": "Phishing clones of Little Biggy exist, so it is worth checking. The pages below are Little Biggy's own canonical sources — canon borg posts announcements and PGP keys, and the federation page lists the verified mirror domains and onion address to use if the main site is unreachable. Bookmark littlebiggy.org rather than trusting search results on other extensions."
+            "a": "Phishing clones of Little Biggy exist, so it is worth checking. The pages below are Little Biggy's own canonical sources — canon borg posts announcements and PGP keys, and the federation page lists the verified mirror domains and onion address to use if the main site is unreachable. Bookmark littlebiggy.live rather than trusting search results on other extensions."
           },
           "dataSource": {
             "q": "Where does the data come from?",

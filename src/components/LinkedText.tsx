@@ -64,7 +64,7 @@ export function LinkedText({
         rel="noopener noreferrer"
         className={linkClassName}
       >
-        {url}
+        {normalizeLittleBiggyUrl(url)}
       </a>,
     );
     if (suffix) nodes.push(suffix);
